@@ -133,6 +133,7 @@
         const isFavorite = favoriteIds.includes(id);
         const button = destinationCard.querySelector("[data-favorite]");
         button.setAttribute("aria-pressed", String(isFavorite));
+        button.classList.toggle("is-saved", isFavorite);
         button.setAttribute(
           "aria-label",
           `${isFavorite ? "Quitar" : "Añadir"} ${destinationCard.querySelector("h3").textContent} ${isFavorite ? "de favoritos" : "a favoritos"}`,
@@ -149,13 +150,24 @@
   document.addEventListener("click", (event) => {
     const button = event.target.closest("[data-favorite]");
     if (!button) return;
+    event.preventDefault();
+    event.stopPropagation();
     const id = button.dataset.favorite;
     const favorites = getFavorites();
-    setFavorites(
-      favorites.includes(id)
-        ? favorites.filter((item) => item !== id)
-        : [...favorites, id],
+    const isFavorite = favorites.includes(id);
+    const nextFavorites = isFavorite
+      ? favorites.filter((item) => item !== id)
+      : [...favorites, id];
+    setFavorites(nextFavorites);
+    button.setAttribute("aria-pressed", String(!isFavorite));
+    button.classList.toggle("is-saved", !isFavorite);
+    button.setAttribute(
+      "aria-label",
+      `${isFavorite ? "Añadir" : "Quitar"} ${button.closest(".destination-card").querySelector("h3").textContent} ${isFavorite ? "a favoritos" : "de favoritos"}`,
     );
+    const count = document.querySelector("#favoritesCount");
+    count.textContent = nextFavorites.length;
+    count.setAttribute("aria-label", `${nextFavorites.length} favoritos`);
     refresh();
   });
   search.addEventListener("input", renderDestinations);
