@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css?v=20260908-10" />
@@ -41,43 +41,41 @@
       </nav>
     </header>
     <main>
-      <section class="hero" id="inicio">
-        <div class="hero-text">
-          <p class="tag">GUÍA DE VIAJES · 2026</p>
-          <h1>El mundo<br />te está <i>esperando.</i></h1>
-          <p>
-            Encuentra esos lugares que se quedan contigo mucho después de
-            volver.
-          </p>
-          <a class="button dark" href="#destinos">Descubrir destinos ↓</a>
+      <section class="hero cinematic-hero" id="inicio" style="--hero-image: url('assets/hero-bora-bora.png')">
+        <div class="hero-content">
+          <div class="hero-counter"><span id="heroCurrent">01</span><span>/</span><span>05</span></div>
+          <p class="hero-eyebrow" id="heroEyebrow">OCÉANO ÍNDICO · ESCAPADA</p>
+          <h1 id="heroTitle">MALDIVAS</h1>
+          <p class="hero-description" id="heroDescription">Un horizonte de atolones, aguas translúcidas y días que se miden en mareas.</p>
+          <div class="hero-actions"><a id="heroExplore" class="button" href="destino.html?lugar=maldivas">Explorar destino <span aria-hidden="true">→</span></a><a class="hero-link" href="#destinos">Ver todos</a></div>
         </div>
-        <div class="hero-art" aria-label="Collage de destinos Rumbo">
+        <div class="hero-deck" aria-label="Destinos destacados">
           <a
-            class="hero-photo photo-maldivas"
+            class="hero-card main hero-photo photo-maldivas"
             href="destino.html?lugar=maldivas"
             aria-label="Descubrir Maldivas"
           >
             <img src="assets/maldivas.png" alt="Laguna turquesa en Maldivas" />
-            <span>Maldivas</span>
+            <span><b>Maldivas</b><em>01</em></span>
           </a>
           <a
-            class="hero-photo photo-kioto"
+            class="hero-card top hero-photo photo-kioto"
             href="destino.html?lugar=kioto"
             aria-label="Descubrir Kioto"
           >
             <img src="assets/kioto.png" alt="Paisaje de otoño en Kioto" />
-            <span>Kioto</span>
+            <span><b>Kioto</b><em>02</em></span>
           </a>
           <a
-            class="hero-photo photo-dolomitas"
+            class="hero-card bottom hero-photo photo-dolomitas"
             href="destino.html?lugar=dolomitas"
             aria-label="Descubrir Dolomitas"
           >
             <img src="assets/dolomitas.png" alt="Montañas de los Dolomitas" />
-            <span>Dolomitas</span>
+            <span><b>Dolomitas</b><em>03</em></span>
           </a>
           <a
-            class="hero-photo photo-marrakech"
+            class="hero-card hero-extra photo-marrakech"
             href="destino.html?lugar=marrakech"
             aria-label="Descubrir Marrakech"
           >
@@ -85,10 +83,10 @@
               src="assets/marrakech.png"
               alt="Arquitectura y colores de Marrakech"
             />
-            <span>Marrakech</span>
+            <span><b>Marrakech</b><em>04</em></span>
           </a>
           <a
-            class="hero-photo photo-amalfi"
+            class="hero-card hero-extra photo-amalfi"
             href="destino.html?lugar=amalfi"
             aria-label="Descubrir Amalfi"
           >
@@ -96,9 +94,10 @@
               src="assets/amalfi.png"
               alt="Costa de Amalfi junto al Mediterráneo"
             />
-            <span>Amalfi</span>
+            <span><b>Amalfi</b><em>05</em></span>
           </a>
         </div>
+        <div class="hero-rail"><span>DESLIZA PARA EXPLORAR</span><i></i><button id="heroNext" type="button" aria-label="Siguiente destino">↓</button></div>
       </section>
       <section id="destinos" aria-labelledby="destinos-title">
         <div class="heading">
@@ -244,6 +243,17 @@
           término.
         </p>
       </section>
+      <section class="explore" aria-labelledby="explore-title">
+        <div class="heading"><div><p class="tag">02 / ELIGE TU RUMBO</p><h2 id="explore-title">MÁS ALLÁ<br />DEL MAPA.</h2></div><p>Encuentra la energía que buscas, desde las ciudades que nunca duermen hasta el silencio de la naturaleza.</p></div>
+        <div class="explore-grid">
+          <a class="continent-card" href="#destinos" style="--image:url('assets/kioto.png')"><div><p class="tag">ASIA</p><h3>RITUALES<br />Y FUTURO</h3><p>Japón, islas y paisajes que cambian la mirada.</p></div></a>
+          <div class="categories">
+            <a class="category-card" href="#experiencias" style="--image:url('assets/dolomitas.png')"><div><p class="tag">NATURALEZA</p><h3>AIRE<br />LIBRE</h3></div></a>
+            <a class="category-card" href="#destinos" style="--image:url('assets/marrakech.png')"><div><p class="tag">CULTURA</p><h3>CIUDADES<br />VIVAS</h3></div></a>
+          </div>
+          <a class="continent-card" href="#destinos" style="--image:url('assets/amalfi.png')"><div><p class="tag">EUROPA</p><h3>EL ARTE DE<br />PERDERSE</h3><p>Carreteras panorámicas, pueblos y el Mediterráneo al fondo.</p></div></a>
+        </div>
+      </section>
       <section
         id="favoritos"
         class="favorites-section"
@@ -284,6 +294,14 @@
             <li>Ciudades con historia</li>
           </ol>
           <a href="contacto.html">Encuentra tu estilo →</a>
+        </div>
+      </section>
+      <section class="inspiration" aria-labelledby="inspiration-title">
+        <div class="heading"><div><p class="tag">04 / BITÁCORA RUMBO</p><h2 id="inspiration-title">INSPIRACIÓN<br />EN MOVIMIENTO.</h2></div><p>Ideas para que el próximo viaje empiece mucho antes de hacer la maleta.</p></div>
+        <div class="inspiration-grid">
+          <a class="inspiration-card" href="destino.html?lugar=dolomitas" style="--image:url('assets/dolomitas.png')"><small>RUTAS ESCÉNICAS</small><h3>LA HORA DORADA EN LOS DOLOMITAS</h3><p>Una guía para recorrer los Alpes italianos sin prisa.</p></a>
+          <a class="inspiration-card" href="destino.html?lugar=kioto" style="--image:url('assets/kioto.png')"><small>ESCAPADAS LENTAS</small><h3>48 HORAS DE CALMA EN KIOTO</h3><p>Templos, mercados y barrios para caminar sin mapa.</p></a>
+          <a class="inspiration-card" href="destino.html?lugar=amalfi" style="--image:url('assets/amalfi.png')"><small>MAR ABIERTO</small><h3>EL MEDITERRÁNEO, A OTRO RITMO</h3><p>Paradas esenciales en una costa que pide quedarse.</p></a>
         </div>
       </section>
       <section class="contact" id="contacto">

@@ -169,6 +169,48 @@
       menuBtn.setAttribute("aria-expanded", "false");
     }
   });
+
+  // Hero editorial: conserva las fichas reales y cambia el destino protagonista.
+  const heroDestinations = [
+    { id: "maldivas", title: "MALDIVAS", eyebrow: "OCÉANO ÍNDICO · ESCAPADA", description: "Un horizonte de atolones, aguas translúcidas y días que se miden en mareas.", image: "assets/hero-bora-bora.png" },
+    { id: "kioto", title: "KIOTO", eyebrow: "JAPÓN · TRADICIÓN VIVA", description: "Templos entre cedros, calles silenciosas y una ciudad que recompensa a quien camina despacio.", image: "assets/kioto.png" },
+    { id: "dolomitas", title: "DOLOMITAS", eyebrow: "ITALIA · ALTITUD", description: "Picos monumentales, lagos alpinos y rutas que empiezan donde termina la carretera.", image: "assets/dolomitas.png" },
+    { id: "marrakech", title: "MARRAKECH", eyebrow: "MARRUECOS · SENTIDOS", description: "Patios ocultos, mercados vibrantes y el aroma especiado de una ciudad inagotable.", image: "assets/marrakech.png" },
+    { id: "amalfi", title: "AMALFI", eyebrow: "ITALIA · MEDITERRÁNEO", description: "Acantilados, limoneros y un azul infinito para viajar sin mirar el reloj.", image: "assets/amalfi.png" },
+  ];
+  const hero = document.querySelector(".cinematic-hero");
+  const heroCurrent = document.querySelector("#heroCurrent");
+  const heroTitle = document.querySelector("#heroTitle");
+  const heroEyebrow = document.querySelector("#heroEyebrow");
+  const heroDescription = document.querySelector("#heroDescription");
+  const heroExplore = document.querySelector("#heroExplore");
+  const heroNext = document.querySelector("#heroNext");
+  let heroIndex = 0;
+  function setHero(index) {
+    const item = heroDestinations[index];
+    if (!item || !hero) return;
+    hero.classList.add("is-changing");
+    window.setTimeout(() => {
+      hero.style.setProperty("--hero-image", `url('${item.image}')`);
+      heroTitle.textContent = item.title;
+      heroEyebrow.textContent = item.eyebrow;
+      heroDescription.textContent = item.description;
+      heroCurrent.textContent = String(index + 1).padStart(2, "0");
+      heroExplore.href = `destino.html?lugar=${encodeURIComponent(item.id)}`;
+      heroExplore.firstChild.textContent = "Explorar destino ";
+      hero.classList.remove("is-changing");
+    }, 180);
+  }
+  heroNext?.addEventListener("click", () => {
+    heroIndex = (heroIndex + 1) % heroDestinations.length;
+    setHero(heroIndex);
+  });
+  document.querySelectorAll(".hero-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      const found = heroDestinations.findIndex((item) => card.href.includes(`lugar=${item.id}`));
+      if (found >= 0) setHero((heroIndex = found));
+    });
+  });
   document.querySelector("#year").textContent = new Date().getFullYear();
 
   const banner = document.querySelector("#cookieBanner");
