@@ -32,7 +32,7 @@
       </button>
       <nav id="menu" aria-label="Navegación principal">
         <a href="#destinos">Destinos</a><a href="#experiencias">Experiencias</a
-        ><a href="#favoritos"
+        ><a href="favoritos.html"
           >Favoritos
           <span id="favoritesCount" class="count" aria-label="0 favoritos"
             >0</span
@@ -41,38 +41,38 @@
       </nav>
     </header>
     <main>
-      <section class="hero cinematic-hero" id="inicio" style="--hero-image: url('assets/hero-bora-bora.png')">
+      <section class="hero cinematic-hero" id="inicio" style="--hero-image: url('assets/kioto.png')">
         <div class="hero-content">
           <div class="hero-counter"><span id="heroCurrent">01</span><span>/</span><span>05</span></div>
-          <p class="hero-eyebrow" id="heroEyebrow">OCÉANO ÍNDICO · ESCAPADA</p>
-          <h1 id="heroTitle">MALDIVAS</h1>
-          <p class="hero-description" id="heroDescription">Un horizonte de atolones, aguas translúcidas y días que se miden en mareas.</p>
-          <div class="hero-actions"><a id="heroExplore" class="button" href="destino.html?lugar=maldivas">Explorar destino <span aria-hidden="true">→</span></a><a class="hero-link" href="#destinos">Ver todos</a></div>
+          <p class="hero-eyebrow" id="heroEyebrow">ASIA ORIENTAL · ISLAS DEL PACÍFICO</p>
+          <h1 id="heroTitle">JAPÓN</h1>
+          <p class="hero-description" id="heroDescription">Tradición milenaria, ciudades de luz y paisajes que invitan a descubrir el mundo con otros ojos.</p>
+          <div class="hero-actions"><a id="heroExplore" class="button" href="#destinos">Explorar país <span aria-hidden="true">→</span></a><a class="hero-link" href="#destinos">Ver países</a></div>
         </div>
         <div class="hero-deck" aria-label="Destinos destacados">
           <a
-            class="hero-card main hero-photo photo-maldivas"
-            href="destino.html?lugar=maldivas"
-            aria-label="Descubrir Maldivas"
+            class="hero-card main hero-photo photo-francia"
+            href="destino.html?lugar=francia"
+            aria-label="Descubrir Francia"
           >
-            <img src="assets/maldivas.png" alt="Laguna turquesa en Maldivas" />
-            <span><b>Maldivas</b><em>01</em></span>
+            <img id="heroCardMainImage" src="assets/kioto.png" alt="Templos y naturaleza en Japón" />
+            <span><b id="heroCardMainLabel">Kioto</b><em>01</em></span>
           </a>
           <a
             class="hero-card top hero-photo photo-kioto"
             href="destino.html?lugar=kioto"
             aria-label="Descubrir Kioto"
           >
-            <img src="assets/kioto.png" alt="Paisaje de otoño en Kioto" />
-            <span><b>Kioto</b><em>02</em></span>
+            <img id="heroCardTopImage" src="assets/kioto.png" alt="Paisaje de Japón" />
+            <span><b id="heroCardTopLabel">Japón</b><em>02</em></span>
           </a>
           <a
             class="hero-card bottom hero-photo photo-dolomitas"
             href="destino.html?lugar=dolomitas"
             aria-label="Descubrir Dolomitas"
           >
-            <img src="assets/dolomitas.png" alt="Montañas de los Dolomitas" />
-            <span><b>Dolomitas</b><em>03</em></span>
+            <img id="heroCardBottomImage" src="assets/kioto.png" alt="Detalle de Japón" />
+            <span><b id="heroCardBottomLabel">Descubrir Japón</b><em>03</em></span>
           </a>
           <a
             class="hero-card hero-extra photo-marrakech"
@@ -97,34 +97,32 @@
             <span><b>Amalfi</b><em>05</em></span>
           </a>
         </div>
-        <div class="hero-rail"><span>DESLIZA PARA EXPLORAR</span><i></i><button id="heroNext" type="button" aria-label="Siguiente destino">↓</button></div>
+        <div class="hero-rail" aria-label="Progreso de países"><i></i><button id="heroNext" type="button" aria-label="Siguiente país">↓</button></div>
       </section>
       <section id="destinos" aria-labelledby="destinos-title">
         <div class="heading">
           <div>
-            <p class="tag">01 / DESTINOS ESENCIALES</p>
-            <h2 id="destinos-title">Elige tu <i>horizonte.</i></h2>
+            <p class="tag">01 / PAÍSES ESENCIALES</p>
+            <h2 id="destinos-title">ELIGE TU <i>PAÍS.</i></h2>
           </div>
           <p>
-            Una selección para perderse, descubrir y volver siendo otra persona.
+            Cuatro países que reúnen todos los destinos disponibles actualmente en Rumbo.
           </p>
         </div>
         <div class="destination-tools">
           <label class="search"
-            ><span class="sr-only">Buscar destinos</span
+            ><span class="sr-only">Buscar países</span
             ><input
               id="destinationSearch"
               type="search"
-              placeholder="Busca por destino, país o categoría"
+              placeholder="Busca por país o continente"
               autocomplete="off"
             /><span aria-hidden="true">⌕</span></label
           >
-          <div id="filters" class="filters" aria-label="Filtrar destinos">
+          <div id="filters" class="filters" aria-label="Filtrar países">
             <button class="active" data-filter="all">Todos</button
-            ><button data-filter="españa">España</button
-            ><button data-filter="europa">Europa</button
             ><button data-filter="asia">Asia</button
-            ><button data-filter="américa">América</button>
+            ><button data-filter="europa">Europa</button>
           </div>
         </div>
         <p id="resultsStatus" class="results-status" aria-live="polite"></p>
@@ -133,29 +131,20 @@
           class="destinations-grid original-destinations"
         >
           <article
-            class="destination-card card maldivas big"
-            data-id="maldivas"
-            data-category="asia"
+            class="destination-card card francia big country-card"
+            data-country="francia"
+            data-category="europa"
           >
-            <button
-              class="favorite-button"
-              type="button"
-              data-favorite="maldivas"
-              aria-label="Añadir Maldivas a favoritos"
-              aria-pressed="false"
-            >
-              ♥
-            </button>
-            <small>01 — ASIA · MALDIVAS</small>
-            <h3>Maldivas</h3>
-            <p>Atolones de coral y aguas cristalinas</p>
-            <a class="button" href="destino.html?lugar=maldivas"
-              >Explorar guía →</a
+            <button class="favorite-button" type="button" data-favorite="francia" aria-label="Añadir Francia a favoritos" aria-pressed="false">♥</button>
+            <small>01 — EUROPA · PAÍS</small>
+            <h3>Francia</h3>
+            <p>París, Marsella y Niza: tres maneras de mirar Francia.</p>
+            <a class="button" href="destino.html?lugar=francia">Ver destinos →</a
             >
           </article>
           <article
-            class="destination-card card kioto"
-            data-id="kioto"
+            class="destination-card card kioto country-card"
+            data-country="japon"
             data-category="asia"
           >
             <button
@@ -167,16 +156,15 @@
             >
               ♥
             </button>
-            <small>02 — ASIA · JAPÓN</small>
-            <h3>Kioto</h3>
-            <p>Templos, jardines y tradición</p>
-            <a class="button" href="destino.html?lugar=kioto"
-              >Explorar guía →</a
+            <small>02 — ASIA · PAÍS</small>
+            <h3>Japón</h3>
+            <p>Kioto es el primer destino disponible para descubrir.</p>
+            <a class="button" href="destino.html?lugar=kioto">Ver destinos →</a
             >
           </article>
           <article
-            class="destination-card card dolomitas"
-            data-id="dolomitas"
+            class="destination-card card dolomitas country-card"
+            data-country="italia"
             data-category="europa"
           >
             <button
@@ -188,16 +176,15 @@
             >
               ♥
             </button>
-            <small>03 — EUROPA · ITALIA</small>
-            <h3>Dolomitas</h3>
-            <p>Montañas, lagos y senderos</p>
-            <a class="button" href="destino.html?lugar=dolomitas"
-              >Explorar guía →</a
+            <small>03 — EUROPA · PAÍS</small>
+            <h3>Italia</h3>
+            <p>Dolomitas y Amalfi: dos maneras de explorar Italia.</p>
+            <a class="button" href="destino.html?lugar=dolomitas">Ver destinos →</a
             >
           </article>
           <article
-            class="destination-card card marrakech"
-            data-id="marrakech"
+            class="destination-card card marrakech country-card"
+            data-country="marruecos"
             data-category="europa"
           >
             <button
@@ -209,14 +196,13 @@
             >
               ♥
             </button>
-            <small>04 — EUROPA · MARRUECOS</small>
-            <h3>Marrakech</h3>
-            <p>Color, historia y sabores</p>
-            <a class="button" href="destino.html?lugar=marrakech"
-              >Explorar guía →</a
+            <small>04 — ÁFRICA · PAÍS</small>
+            <h3>Marruecos</h3>
+            <p>Marrakech es la puerta de entrada disponible en Rumbo.</p>
+            <a class="button" href="destino.html?lugar=marrakech">Ver destinos →</a
             >
           </article>
-          <article
+          <article hidden
             class="destination-card card amalfi"
             data-id="amalfi"
             data-category="europa"
@@ -253,27 +239,6 @@
           </div>
           <a class="continent-card" href="#destinos" style="--image:url('assets/amalfi.png')"><div><p class="tag">EUROPA</p><h3>EL ARTE DE<br />PERDERSE</h3><p>Carreteras panorámicas, pueblos y el Mediterráneo al fondo.</p></div></a>
         </div>
-      </section>
-      <section
-        id="favoritos"
-        class="favorites-section"
-        aria-labelledby="favorites-title"
-      >
-        <div class="heading">
-          <div>
-            <p class="tag">TU LISTA</p>
-            <h2 id="favorites-title">Mis <i>favoritos.</i></h2>
-          </div>
-          <p>
-            Guarda los lugares que quieres descubrir y vuelve a ellos cuando
-            quieras.
-          </p>
-        </div>
-        <div id="favoritesGrid" class="destinations-grid favorites-grid"></div>
-        <p id="emptyFavorites" class="empty-state">
-          Todavía no tienes destinos guardados. Pulsa el corazón de cualquier
-          destino para añadirlo.
-        </p>
       </section>
       <section class="experience" id="experiencias">
         <div
@@ -333,7 +298,7 @@
         <h2>Explora</h2>
         <a href="#destinos">Destinos</a>
         <a href="#experiencias">Experiencias</a>
-        <a href="#favoritos">Mis favoritos</a>
+        <a href="favoritos.html">Mis favoritos</a>
       </nav>
       <nav class="footer-column" aria-label="Ayuda">
         <h2>Hablemos</h2>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Tus países guardados en RUMBO." />
+    <title>Mis favoritos · RUMBO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=20261202-favorites" />
+  </head>
+  <body class="favorites-page">
+    <header class="site-header page-header">
+      <a class="logo" href="index.html#inicio" aria-label="Rumbo, inicio">RUMBO<span>·</span></a>
+      <button id="menuBtn" class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
+      <nav id="menu" aria-label="Navegación principal">
+        <a href="index.html#destinos">Destinos</a><a href="index.html#experiencias">Experiencias</a><a href="favoritos.html" aria-current="page">Favoritos <span id="favoritesCount" class="count" aria-label="0 favoritos">0</span></a><a href="contacto.html" class="navbtn">Planifica tu viaje ↗</a>
+      </nav>
+    </header>
+    <main class="favorites-main">
+      <div class="favorites-intro">
+        <p class="tag">TU LISTA PERSONAL</p>
+        <h1>MIS <i>FAVORITOS.</i></h1>
+        <p>Los países que quieres descubrir, guardados para cuando llegue el momento de empezar el viaje.</p>
+      </div>
+      <section aria-labelledby="saved-title">
+        <h2 id="saved-title" class="sr-only">Países guardados</h2>
+        <div id="favoritesGrid" class="favorites-country-grid"></div>
+        <div id="emptyFavorites" class="favorites-empty">
+          <p class="tag">AÚN NO HAY NADA GUARDADO</p>
+          <h2>EMPIEZA A<br /><i>EXPLORAR.</i></h2>
+          <p>Guarda un país desde la portada usando el corazón y aparecerá aquí.</p>
+          <a class="button" href="index.html#destinos">Descubrir países <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </main>
+    <script src="favorites.js?v=20261202-1"></script>
+  </body>
+</html>

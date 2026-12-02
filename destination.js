@@ -1,23 +1,23 @@
 ﻿const data = {
-  maldivas: {
-    name: "Maldivas",
-    country: "OCÉANO ÍNDICO · ASIA",
-    image: "assets/maldivas.png",
+  francia: {
+    name: "Francia",
+    country: "EUROPA OCCIDENTAL · EUROPA",
+    image: "assets/france-paris.png",
     intro:
-      "Una constelación de atolones donde los días transcurren entre lagunas imposibles y puestas de sol sobre el agua.",
-    season: "Noviembre — abril",
-    duration: "5 — 8 noches",
-    style: "Descanso y buceo",
-    tip: "Elige un atolón según lo que busques: arrecifes para bucear, islas locales para cultura o resorts privados para desconectar.",
+      "De los bulevares de París al Mediterráneo de Niza, Francia reúne ciudades que se descubren a pie, con tiempo y curiosidad.",
+    season: "Abril — junio / septiembre — octubre",
+    duration: "5 — 10 días",
+    style: "Cultura, costa y gastronomía",
+    tip: "Combina una gran ciudad con la costa: el tren conecta París, Marsella y Niza de forma cómoda y convierte el trayecto en parte del viaje.",
     places: [
       [
-        "Atolón Baa",
-        "Reserva de la biosfera con mantarrayas y una de las mejores experiencias de snorkel del país.",
+        "París",
+        "Museos, cafés y barrios históricos para descubrir la ciudad más icónica de Francia a tu propio ritmo.",
       ],
-      ["Ari Sur", "Un paraíso submarino para nadar junto a tiburones ballena."],
+      ["Marsella", "Un puerto mediterráneo vibrante entre calas, mercados y cultura provenzal."],
       [
-        "Isla de Maafushi",
-        "Una mirada más local y asequible al ritmo de las Maldivas.",
+        "Niza",
+        "El azul de la Costa Azul, paseos junto al mar y la elegancia relajada del sur francés.",
       ],
     ],
   },

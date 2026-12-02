@@ -1,13 +1,13 @@
 ﻿(() => {
   const destinations = [
     {
-      id: "maldivas",
-      name: "Maldivas",
-      country: "Maldivas",
-      category: "asia",
-      label: "Asia",
-      description: "Atolones de aguas turquesas, descanso y buceo.",
-      image: "assets/maldivas.png",
+      id: "francia",
+      name: "Francia",
+      country: "Francia",
+      category: "europa",
+      label: "Europa",
+      description: "París, Marsella y Niza: cultura, costa y ciudades llenas de luz.",
+      image: "assets/france-paris.png",
     },
     {
       id: "kioto",
@@ -47,6 +47,12 @@
       image: "assets/amalfi.png",
     },
   ];
+  const countries = [
+    { id: "japon", name: "Japón", continent: "asia", label: "Asia", destinationIds: ["kioto"] },
+    { id: "italia", name: "Italia", continent: "europa", label: "Europa", destinationIds: ["dolomitas", "amalfi"] },
+    { id: "marruecos", name: "Marruecos", continent: "europa", label: "África", destinationIds: ["marrakech"] },
+    { id: "francia", name: "Francia", continent: "europa", label: "Europa", destinationIds: [] },
+  ];
   const storageKey = "rumbo-favorites";
   const cookieKey = "rumbo-cookie-preferences";
   const grid = document.querySelector("#destinationsGrid");
@@ -60,7 +66,12 @@
 
   const getFavorites = () => {
     try {
-      return JSON.parse(localStorage.getItem(storageKey)) || [];
+      const values = JSON.parse(localStorage.getItem(storageKey)) || [];
+      const migrated = values.map((value) =>
+        value === "maldivas" ? "francia" : value === "amalfi" ? "dolomitas" : value,
+      );
+      if (migrated.join("|") !== values.join("|")) setFavorites(migrated);
+      return migrated;
     } catch {
       return [];
     }
@@ -85,17 +96,15 @@
   }
   function renderDestinations() {
     const term = search.value.trim().toLocaleLowerCase("es");
-    const cards = [...grid.querySelectorAll("[data-id]")];
-    const visibleCards = cards.filter((destinationCard) => {
-      const destination = destinations.find(
-        (item) => item.id === destinationCard.dataset.id,
-      );
-      if (!destination) return false;
+    const cards = [...grid.querySelectorAll("[data-country]")];
+    const visibleCards = cards.filter((countryCard) => {
+      const country = countries.find((item) => item.id === countryCard.dataset.country);
+      if (!country) return false;
       const matchesCategory =
         activeFilter === "all" ||
-        destinationCard.dataset.category === activeFilter;
+        countryCard.dataset.category === activeFilter;
       const searchableText =
-        `${destination.name} ${destination.country} ${destination.category} ${destination.label}`.toLocaleLowerCase(
+        `${country.name} ${country.continent} ${country.label}`.toLocaleLowerCase(
           "es",
         );
       return matchesCategory && searchableText.includes(term);
@@ -105,19 +114,22 @@
     });
     noResults.hidden = visibleCards.length !== 0;
     resultsStatus.textContent = visibleCards.length
-      ? `${visibleCards.length} destino${visibleCards.length === 1 ? "" : "s"} disponible${visibleCards.length === 1 ? "" : "s"}`
-      : "Sin destinos disponibles para esta selección";
+      ? `${visibleCards.length} país${visibleCards.length === 1 ? "" : "es"} disponible${visibleCards.length === 1 ? "" : "s"}`
+      : "Sin países disponibles para esta selección";
   }
   function renderFavorites() {
     const favoriteIds = getFavorites();
     const favoriteDestinations = destinations.filter((d) =>
       favoriteIds.includes(d.id),
     );
-    favoritesGrid.innerHTML = favoriteDestinations.map(card).join("");
+    if (favoritesGrid) {
+      favoritesGrid.innerHTML = favoriteDestinations.map(card).join("");
+      emptyFavorites.hidden = favoriteDestinations.length > 0;
+    }
     document
-      .querySelectorAll("#destinationsGrid [data-id]")
+      .querySelectorAll("#destinationsGrid [data-favorite]")
       .forEach((destinationCard) => {
-        const id = destinationCard.dataset.id;
+        const id = destinationCard.dataset.favorite;
         const isFavorite = favoriteIds.includes(id);
         const button = destinationCard.querySelector("[data-favorite]");
         button.setAttribute("aria-pressed", String(isFavorite));
@@ -126,7 +138,6 @@
           `${isFavorite ? "Quitar" : "Añadir"} ${destinationCard.querySelector("h3").textContent} ${isFavorite ? "de favoritos" : "a favoritos"}`,
         );
       });
-    emptyFavorites.hidden = favoriteDestinations.length > 0;
     const count = document.querySelector("#favoritesCount");
     count.textContent = favoriteIds.length;
     count.setAttribute("aria-label", `${favoriteIds.length} favoritos`);
@@ -170,13 +181,12 @@
     }
   });
 
-  // Hero editorial: conserva las fichas reales y cambia el destino protagonista.
-  const heroDestinations = [
-    { id: "maldivas", title: "MALDIVAS", eyebrow: "OCÉANO ÍNDICO · ESCAPADA", description: "Un horizonte de atolones, aguas translúcidas y días que se miden en mareas.", image: "assets/hero-bora-bora.png" },
-    { id: "kioto", title: "KIOTO", eyebrow: "JAPÓN · TRADICIÓN VIVA", description: "Templos entre cedros, calles silenciosas y una ciudad que recompensa a quien camina despacio.", image: "assets/kioto.png" },
-    { id: "dolomitas", title: "DOLOMITAS", eyebrow: "ITALIA · ALTITUD", description: "Picos monumentales, lagos alpinos y rutas que empiezan donde termina la carretera.", image: "assets/dolomitas.png" },
-    { id: "marrakech", title: "MARRAKECH", eyebrow: "MARRUECOS · SENTIDOS", description: "Patios ocultos, mercados vibrantes y el aroma especiado de una ciudad inagotable.", image: "assets/marrakech.png" },
-    { id: "amalfi", title: "AMALFI", eyebrow: "ITALIA · MEDITERRÁNEO", description: "Acantilados, limoneros y un azul infinito para viajar sin mirar el reloj.", image: "assets/amalfi.png" },
+  // Hero de países: las fichas reales siguen siendo los únicos enlaces internos.
+  const heroCountries = [
+    { id: "japon", title: "JAPÓN", eyebrow: "ASIA ORIENTAL · ISLAS DEL PACÍFICO", description: "Tradición milenaria, ciudades de luz y paisajes que invitan a descubrir el mundo con otros ojos.", image: "assets/kioto.png", cards: [{ label: "Kioto", image: "assets/japan-kyoto.png", destination: "kioto" }, { label: "Osaka", image: "assets/japan-osaka.png" }, { label: "Tokio", image: "assets/japan-tokyo.png" }] },
+    { id: "italia", title: "ITALIA", eyebrow: "EUROPA DEL SUR · MEDITERRÁNEO", description: "De las cimas alpinas a la costa luminosa: una colección de rutas hechas para saborear el camino.", image: "assets/amalfi.png", cards: [{ label: "Roma", image: "assets/italy-rome.png" }, { label: "Venecia", image: "assets/italy-venice.png" }, { label: "Florencia", image: "assets/italy-florence.png" }] },
+    { id: "marruecos", title: "MARRUECOS", eyebrow: "NORTE DE ÁFRICA · ATLÁNTICO Y ATLAS", description: "Color, hospitalidad y horizontes cambiantes en un país que despierta todos los sentidos.", image: "assets/marrakech.png", cards: [{ label: "Marrakech", image: "assets/morocco-marrakech.png", destination: "marrakech" }, { label: "Fez", image: "assets/morocco-fez.png" }, { label: "Chefchaouen", image: "assets/morocco-chefchaouen.png" }] },
+    { id: "francia", title: "FRANCIA", eyebrow: "EUROPA OCCIDENTAL · MEDITERRÁNEO", description: "Elegancia urbana, puertos llenos de vida y una costa luminosa para descubrir a otro ritmo.", image: "assets/hero-bora-bora.png", cards: [{ label: "París", image: "assets/france-paris.png" }, { label: "Marsella", image: "assets/france-marseille.png" }, { label: "Niza", image: "assets/france-nice.png" }] },
   ];
   const hero = document.querySelector(".cinematic-hero");
   const heroCurrent = document.querySelector("#heroCurrent");
@@ -185,9 +195,12 @@
   const heroDescription = document.querySelector("#heroDescription");
   const heroExplore = document.querySelector("#heroExplore");
   const heroNext = document.querySelector("#heroNext");
+  const heroCardImages = [document.querySelector("#heroCardMainImage"), document.querySelector("#heroCardTopImage"), document.querySelector("#heroCardBottomImage")];
+  const heroCardLabels = [document.querySelector("#heroCardMainLabel"), document.querySelector("#heroCardTopLabel"), document.querySelector("#heroCardBottomLabel")];
+  const heroCards = [...document.querySelectorAll(".hero-card:not(.hero-extra)")];
   let heroIndex = 0;
   function setHero(index) {
-    const item = heroDestinations[index];
+    const item = heroCountries[index];
     if (!item || !hero) return;
     hero.classList.add("is-changing");
     window.setTimeout(() => {
@@ -196,21 +209,87 @@
       heroEyebrow.textContent = item.eyebrow;
       heroDescription.textContent = item.description;
       heroCurrent.textContent = String(index + 1).padStart(2, "0");
-      heroExplore.href = `destino.html?lugar=${encodeURIComponent(item.id)}`;
-      heroExplore.firstChild.textContent = "Explorar destino ";
+      const railProgress = `${(index / (heroCountries.length - 1)) * 100}%`;
+      hero.style.setProperty("--rail-progress", railProgress);
+      heroNext.style.top = railProgress;
+      heroExplore.href =
+        item.id === "francia" ? "destino.html?lugar=francia" : "#destinos";
+      heroExplore.firstChild.textContent = "Explorar país ";
+      item.cards.forEach((cardItem, cardIndex) => {
+        const card = heroCards[cardIndex];
+        const image = heroCardImages[cardIndex];
+        const label = heroCardLabels[cardIndex];
+        image.src = cardItem.image;
+        image.alt = `${cardItem.label}, ${item.title}`;
+        image.style.objectPosition = cardItem.position || "center center";
+        label.textContent = cardItem.label;
+        const destinationKey = cardItem.destination ||
+          (item.id === "francia" ? "francia" : null);
+        if (destinationKey) {
+          card.href = `destino.html?lugar=${encodeURIComponent(destinationKey)}`;
+          card.setAttribute("aria-label", `Descubrir ${cardItem.label}`);
+          card.removeAttribute("aria-disabled");
+        } else {
+          card.href = "#destinos";
+          card.setAttribute("aria-label", `Explorar ${item.title}`);
+          card.setAttribute("aria-disabled", "true");
+        }
+      });
       hero.classList.remove("is-changing");
     }, 180);
   }
   heroNext?.addEventListener("click", () => {
-    heroIndex = (heroIndex + 1) % heroDestinations.length;
+    heroIndex = (heroIndex + 1) % heroCountries.length;
     setHero(heroIndex);
   });
-  document.querySelectorAll(".hero-card").forEach((card) => {
-    card.addEventListener("click", () => {
-      const found = heroDestinations.findIndex((item) => card.href.includes(`lugar=${item.id}`));
-      if (found >= 0) setHero((heroIndex = found));
-    });
+  let wheelLocked = false;
+  window.addEventListener("wheel", (event) => {
+    if (!hero) return;
+    const heroBounds = hero.getBoundingClientRect();
+    const heroIsActive =
+      heroBounds.top <= 8 && heroBounds.bottom >= window.innerHeight - 8;
+    if (!heroIsActive) return;
+    if (Math.abs(event.deltaY) < 14) return;
+    // Consume todo el gesto (incluida la inercia del trackpad/rueda) durante
+    // una transición para que no se desplace la página antes de tiempo.
+    if (wheelLocked) {
+      event.preventDefault();
+      return;
+    }
+    const atFirst = heroIndex === 0;
+    const atLast = heroIndex === heroCountries.length - 1;
+    const goingDown = event.deltaY > 0;
+    if ((goingDown && atLast) || (!goingDown && atFirst)) return;
+    event.preventDefault();
+    wheelLocked = true;
+    heroIndex += goingDown ? 1 : -1;
+    setHero(heroIndex);
+    window.setTimeout(() => { wheelLocked = false; }, 800);
+  }, { passive: false });
+  let touchStartY = 0;
+  hero?.addEventListener("touchstart", (event) => { touchStartY = event.touches[0].clientY; }, { passive: true });
+  hero?.addEventListener("touchend", (event) => {
+    const distance = touchStartY - event.changedTouches[0].clientY;
+    if (Math.abs(distance) < 55 || wheelLocked) return;
+    const goingDown = distance > 0;
+    if ((goingDown && heroIndex === heroCountries.length - 1) || (!goingDown && heroIndex === 0)) return;
+    wheelLocked = true;
+    heroIndex += goingDown ? 1 : -1;
+    setHero(heroIndex);
+    window.setTimeout(() => { wheelLocked = false; }, 800);
+  }, { passive: true });
+  hero?.addEventListener("keydown", (event) => {
+    if (!["ArrowDown", "ArrowUp"].includes(event.key) || wheelLocked) return;
+    const goingDown = event.key === "ArrowDown";
+    if ((goingDown && heroIndex === heroCountries.length - 1) || (!goingDown && heroIndex === 0)) return;
+    event.preventDefault();
+    wheelLocked = true;
+    heroIndex += goingDown ? 1 : -1;
+    setHero(heroIndex);
+    window.setTimeout(() => { wheelLocked = false; }, 800);
   });
+  hero?.setAttribute("tabindex", "0");
+  setHero(0);
   document.querySelector("#year").textContent = new Date().getFullYear();
 
   const banner = document.querySelector("#cookieBanner");
