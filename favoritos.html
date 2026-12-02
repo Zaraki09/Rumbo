@@ -8,14 +8,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261202-favorites" />
+    <link rel="stylesheet" href="styles.css?v=20261202-favorites-4" />
   </head>
   <body class="favorites-page">
     <header class="site-header page-header">
       <a class="logo" href="index.html#inicio" aria-label="Rumbo, inicio">RUMBO<span>·</span></a>
       <button id="menuBtn" class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
       <nav id="menu" aria-label="Navegación principal">
-        <a href="index.html#destinos">Destinos</a><a href="index.html#experiencias">Experiencias</a><a href="favoritos.html" aria-current="page">Favoritos <span id="favoritesCount" class="count" aria-label="0 favoritos">0</span></a><a href="contacto.html" class="navbtn">Planifica tu viaje ↗</a>
+        <a href="index.html#destinos">Destinos</a><a href="index.html#experiencias">Experiencias</a><div class="favorites-nav"><a href="favoritos.html" aria-current="page">Favoritos <span id="favoritesCount" class="count" aria-label="0 favoritos">0</span></a><div id="favoritesDropdown" class="favorites-dropdown" role="menu" aria-label="Destinos favoritos"></div></div><a href="contacto.html" class="navbtn">Planifica tu viaje ↗</a>
       </nav>
     </header>
     <main class="favorites-main">
@@ -35,6 +35,6 @@
         </div>
       </section>
     </main>
-    <script src="favorites.js?v=20261202-1"></script>
+    <script src="favorites.js?v=20261202-4"></script>
   </body>
 </html>

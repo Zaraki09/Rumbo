@@ -24,8 +24,16 @@
     const saved = countries.filter((country) => ids.includes(country.id));
     count.textContent = ids.length;
     count.setAttribute("aria-label", `${ids.length} favoritos`);
+    renderDropdown(saved);
     grid.innerHTML = saved.map((country) => `<article class="favorite-country" style="--image:url('${country.image}')"><button type="button" class="favorite-button is-saved" data-favorite="${country.id}" aria-label="Quitar ${country.name} de favoritos" aria-pressed="true">♥</button><div><small>${country.region.toUpperCase()}</small><h2>${country.name}</h2><p>${country.description}</p><a class="button" href="${country.href}">Explorar país <span aria-hidden="true">→</span></a></div></article>`).join("");
     empty.hidden = saved.length > 0;
+  }
+  function renderDropdown(saved) {
+    const dropdown = document.querySelector("#favoritesDropdown");
+    if (!dropdown) return;
+    dropdown.innerHTML = saved.length
+      ? saved.map((country) => `<a role="menuitem" href="${country.href}"><img src="${country.image}" alt="" /><span><small>${country.region.toUpperCase()}</small>${country.name}</span><b aria-hidden="true">→</b></a>`).join("")
+      : `<p>No tienes favoritos todavía.</p><a class="favorites-all" role="menuitem" href="index.html#destinos">Explorar países <b aria-hidden="true">→</b></a>`;
   }
   document.addEventListener("click", (event) => {
     const button = event.target.closest("[data-favorite]");

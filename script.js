@@ -50,7 +50,7 @@
   const countries = [
     { id: "japon", name: "Japón", continent: "asia", label: "Asia", destinationIds: ["kioto"] },
     { id: "italia", name: "Italia", continent: "europa", label: "Europa", destinationIds: ["dolomitas", "amalfi"] },
-    { id: "marruecos", name: "Marruecos", continent: "europa", label: "África", destinationIds: ["marrakech"] },
+    { id: "marruecos", name: "Marruecos", continent: "africa", label: "África", destinationIds: ["marrakech"] },
     { id: "francia", name: "Francia", continent: "europa", label: "Europa", destinationIds: [] },
   ];
   const storageKey = "rumbo-favorites";
@@ -114,7 +114,7 @@
     });
     noResults.hidden = visibleCards.length !== 0;
     resultsStatus.textContent = visibleCards.length
-      ? `${visibleCards.length} país${visibleCards.length === 1 ? "" : "es"} disponible${visibleCards.length === 1 ? "" : "s"}`
+      ? ""
       : "Sin países disponibles para esta selección";
   }
   function renderFavorites() {
@@ -128,24 +128,47 @@
     }
     document
       .querySelectorAll("#destinationsGrid [data-favorite]")
-      .forEach((destinationCard) => {
-        const id = destinationCard.dataset.favorite;
+      .forEach((button) => {
+        const id = button.dataset.favorite;
         const isFavorite = favoriteIds.includes(id);
-        const button = destinationCard.querySelector("[data-favorite]");
         button.setAttribute("aria-pressed", String(isFavorite));
         button.classList.toggle("is-saved", isFavorite);
         button.setAttribute(
           "aria-label",
-          `${isFavorite ? "Quitar" : "Añadir"} ${destinationCard.querySelector("h3").textContent} ${isFavorite ? "de favoritos" : "a favoritos"}`,
+          `${isFavorite ? "Quitar" : "Añadir"} ${button.closest(".destination-card").querySelector("h3").textContent} ${isFavorite ? "de favoritos" : "a favoritos"}`,
         );
       });
     const count = document.querySelector("#favoritesCount");
     count.textContent = favoriteIds.length;
     count.setAttribute("aria-label", `${favoriteIds.length} favoritos`);
+    renderFavoritesDropdown(favoriteDestinations);
+  }
+  function renderFavoritesDropdown(favoriteDestinations) {
+    const dropdown = document.querySelector("#favoritesDropdown");
+    if (!dropdown) return;
+    dropdown.innerHTML = favoriteDestinations.length
+      ? favoriteDestinations
+          .map(
+            (destination) =>
+              `<a role="menuitem" href="destino.html?lugar=${encodeURIComponent(destination.id)}"><img src="${destination.image}" alt="" /><span><small>${destination.label}</small>${escapeHTML(destination.name)}</span><b aria-hidden="true">→</b></a>`,
+          )
+          .join("")
+      : `<p>No tienes favoritos todavía.</p><a class="favorites-all" role="menuitem" href="#destinos">Explorar países <b aria-hidden="true">→</b></a>`;
   }
   function refresh() {
     renderDestinations();
     renderFavorites();
+    renderDestinationsDropdown();
+  }
+  function renderDestinationsDropdown() {
+    const dropdown = document.querySelector("#destinationsDropdown");
+    if (!dropdown) return;
+    dropdown.innerHTML = destinations
+      .map(
+        (destination) =>
+          `<a role="menuitem" href="destino.html?lugar=${encodeURIComponent(destination.id)}"><img src="${destination.image}" alt="" /><span><small>${destination.country.toUpperCase()}</small>${escapeHTML(destination.name)}</span><b aria-hidden="true">→</b></a>`,
+      )
+      .join("");
   }
   document.addEventListener("click", (event) => {
     const button = event.target.closest("[data-favorite]");
