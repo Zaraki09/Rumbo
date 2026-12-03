@@ -1690,6 +1690,19 @@ main.about-page > section.about-outro { text-align: center; background: radial-g
 /* Imágenes directas y estables en las tarjetas y el fondo del hero. */
 .cinematic-hero::before { z-index: 1; }
 .cinematic-hero::after { display: none; }
+.cinematic-hero .hero-content {
+  position: relative;
+  z-index: 2;
+  visibility: visible;
+  opacity: 1;
+}
+.cinematic-hero .hero-deck,
+.cinematic-hero .hero-rail {
+  visibility: visible;
+  opacity: 1;
+}
+.cinematic-hero .hero-deck { z-index: 3; }
+.cinematic-hero .hero-rail { z-index: 4; }
 .continent-card::before,
 .category-card::before,
 .inspiration-card::before {
