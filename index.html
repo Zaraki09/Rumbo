@@ -16,7 +16,7 @@
     />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
-    <link rel="stylesheet" href="styles.css?v=20261203-28" />
+    <link rel="stylesheet" href="src/css/styles.css?v=20261203-28" />
   </head>
   <body>
     <header class="site-header">
@@ -131,9 +131,11 @@
         >
           <article
             class="destination-card card francia big country-card"
+            style="--image: url('./assets/france-paris.png')"
             data-country="francia"
             data-category="europa"
           >
+            <img class="destination-card__image" src="./assets/france-paris.png" alt="" aria-hidden="true" />
             <button class="favorite-button" type="button" data-favorite="francia" aria-label="Añadir Francia a favoritos" aria-pressed="false">♥</button>
             <h3>Francia</h3>
             <p>París, Marsella y Niza: tres maneras de mirar Francia.</p>
@@ -142,9 +144,11 @@
           </article>
           <article
             class="destination-card card kioto country-card"
+            style="--image: url('./assets/kioto.png')"
             data-country="japon"
             data-category="asia"
           >
+            <img class="destination-card__image" src="./assets/kioto.png" alt="" aria-hidden="true" />
             <button
               class="favorite-button"
               type="button"
@@ -161,9 +165,11 @@
           </article>
           <article
             class="destination-card card dolomitas country-card"
+            style="--image: url('./assets/dolomitas.png')"
             data-country="italia"
             data-category="europa"
           >
+            <img class="destination-card__image" src="./assets/dolomitas.png" alt="" aria-hidden="true" />
             <button
               class="favorite-button"
               type="button"
@@ -180,9 +186,11 @@
           </article>
           <article
             class="destination-card card marrakech country-card"
+            style="--image: url('./assets/marrakech.png')"
             data-country="marruecos"
             data-category="africa"
           >
+            <img class="destination-card__image" src="./assets/marrakech.png" alt="" aria-hidden="true" />
             <button
               class="favorite-button"
               type="button"
@@ -199,9 +207,11 @@
           </article>
           <article hidden
             class="destination-card card amalfi"
+            style="--image: url('./assets/amalfi.png')"
             data-id="amalfi"
             data-category="europa"
           >
+            <img class="destination-card__image" src="./assets/amalfi.png" alt="" aria-hidden="true" />
             <button
               class="favorite-button"
               type="button"
@@ -416,8 +426,9 @@
     <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
     <script src="assets/country-centroids.js"></script>
-    <script src="script.js?v=20261203-10"></script>
+    <script src="src/legacy/script.js?v=20261203-10"></script>
     <script type="module" src="src/navigation-auth.js"></script>
     <script type="module" src="src/home-favorites.js"></script>
   </body>
 </html>
+

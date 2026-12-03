@@ -1,4 +1,4 @@
-# Activar Auth, perfiles y favoritos en Supabase
+﻿# Activar Auth, perfiles y favoritos en Supabase
 
 La web y los formularios están preparados, pero la migración no se ha aplicado al proyecto remoto. No se ejecutó `db push` ni se modificó Supabase.
 
@@ -25,7 +25,7 @@ where (event_object_schema = 'public' and event_object_table in ('profiles', 'fa
 order by event_object_schema, event_object_table, trigger_name;
 ```
 
-Si no existe ninguna de las tres tablas ni los triggers/políticas de esta migración, abre [`supabase/migrations/20261203160000_create_profiles_favorites.sql`](supabase/migrations/20261203160000_create_profiles_favorites.sql), copia su contenido completo en una nueva pestaña del SQL Editor y ejecútalo una vez. Si existe alguna tabla u objeto, detente y compara el esquema antes de ejecutar: no ejecutes la migración completa sobre una instalación parcial o una estructura existente.
+Si no existe ninguna de las tres tablas ni los triggers/políticas de esta migración, abre [`supabase/migrations/20261203160000_create_profiles_favorites.sql`](../supabase/migrations/20261203160000_create_profiles_favorites.sql), copia su contenido completo en una nueva pestaña del SQL Editor y ejecútalo una vez. Si existe alguna tabla u objeto, detente y compara el esquema antes de ejecutar: no ejecutes la migración completa sobre una instalación parcial o una estructura existente.
 
 La migración registra los cinco IDs reales (`francia`, `kioto`, `dolomitas`, `marrakech`, `amalfi`), activa RLS, limita los perfiles y favoritos a su usuario, crea el perfil desde Auth y sincroniza el email. Los nombres, fotos y textos del catálogo siguen viviendo en la web.
 
@@ -54,3 +54,4 @@ Prueba registro y confirmación de correo, inicio/cierre de sesión, recuperaci�
 ## 4. Historial de migraciones
 
 Si aplicas el SQL desde SQL Editor, el esquema se crea pero la tabla de historial de Supabase CLI no registra automáticamente ese archivo local. Tras autenticar y vincular la CLI, compara el historial con `supabase migration list --remote`. Solo si confirmas que la migración ya está aplicada íntegramente, marca su versión `20261203160000` como aplicada con `supabase migration repair 20261203160000 --status applied --remote`; este comando ajusta el historial, no vuelve a ejecutar el SQL. Consulta la [guía oficial de migraciones](https://supabase.com/docs/guides/deployment/database-migrations).
+

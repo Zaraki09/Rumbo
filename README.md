@@ -1,13 +1,35 @@
-# RUMBO · Web de viajes
+﻿# RUMBO
 
-Todos los archivos de la página están en esta carpeta.
+Sitio web multipágina de viajes construido con HTML, CSS y JavaScript nativo. Vite gestiona el desarrollo y la compilación; Supabase proporciona Auth, perfiles y favoritos.
 
-## Compartir por Wi‑Fi
+## Desarrollo
 
-Abre PowerShell en esta carpeta y ejecuta:
-
-```powershell
-py -m http.server 8000
+```sh
+npm install
+npm run dev
 ```
 
-Busca tu dirección IPv4 con `ipconfig` y comparte esta dirección: `http://TU-IP-LOCAL:8000` (por ejemplo, `http://192.168.1.35:8000`). Mantén PowerShell abierto y permite el acceso en redes privadas si Windows muestra el aviso del firewall.
+Para compartir temporalmente en la red local: `npm run dev -- --host 0.0.0.0`.
+
+## Compilación
+
+```sh
+npm run build
+npm run preview
+```
+
+## Configuración de Supabase
+
+Copia `.env.example` como `.env.local` y completa `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY`. No guardes claves `service_role` ni otros secretos en variables `VITE_*`.
+
+Consulta [`docs/SUPABASE_AUTH_SETUP.md`](docs/SUPABASE_AUTH_SETUP.md) para migraciones, Auth y URLs de redirección.
+
+## Estructura
+
+- `*.html`: páginas de entrada multipágina servidas por Vite.
+- `assets/`: imágenes y datos estáticos.
+- `src/`: módulos JavaScript, librería compartida y estilos.
+- `src/legacy/`: scripts clásicos que siguen activos en páginas existentes.
+- `supabase/`: configuración y migraciones SQL.
+- `docs/`: guías de configuración y uso.
+- `dist/`: salida generada por Vite; no se versiona.

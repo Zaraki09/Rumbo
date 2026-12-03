@@ -1,0 +1,22 @@
+﻿{
+  "files.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/.vite": true,
+    ".env.local": true,
+    ".env.download": true,
+    ".env_files": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/.vite": true,
+    ".env.local": true,
+    ".env.download": true,
+    ".env_files": true
+  },
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/dist/**": true
+  }
+}

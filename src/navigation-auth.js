@@ -1,4 +1,4 @@
-import "../auth.css";
+﻿import "./css/auth.css";
 import { supabase } from "./lib/supabaseClient.js";
 import { destinations, escapeHTML } from "./lib/catalog.js";
 import { loadFavorites } from "./lib/favoriteService.js";
@@ -98,3 +98,4 @@ window.addEventListener("rumbo:auth-error", (event) => {
   if (message) { message.textContent = event.detail?.message || "No se pudo sincronizar la cuenta."; message.hidden = false; }
 });
 void supabase.auth.getSession().then(({ data }) => refreshForUser(data.session?.user || null)).catch(() => refreshForUser(null));
+
