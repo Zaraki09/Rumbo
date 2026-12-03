@@ -1703,6 +1703,23 @@ main.about-page > section.about-outro { text-align: center; background: radial-g
 }
 .cinematic-hero .hero-deck { z-index: 3; }
 .cinematic-hero .hero-rail { z-index: 4; }
+.cinematic-hero > .hero-background-image { z-index: 0 !important; }
+.cinematic-hero::before { z-index: 1 !important; }
+.cinematic-hero > .hero-content {
+  display: block !important;
+  position: relative !important;
+  z-index: 10 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.cinematic-hero > .hero-deck,
+.cinematic-hero > .hero-rail {
+  display: block !important;
+  position: absolute !important;
+  z-index: 9 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
 .continent-card::before,
 .category-card::before,
 .inspiration-card::before {
