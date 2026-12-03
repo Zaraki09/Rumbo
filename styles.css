@@ -1257,6 +1257,78 @@ main>section:not(.cinematic-hero){padding:clamp(74px,10vw,140px) 8vw;background:
   #destinos .heading h2 { font-size: clamp(40px, 8.5vw, 58px); }
 }
 
+.site-header nav a.header-contact {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #fff !important;
+  font-weight: 400;
+}
+.site-header .logo,
+.site-header .menu-btn { pointer-events: auto; }
+.site-header nav a.header-contact:hover { color: var(--cyan) !important; }
+@media (max-width: 900px) and (min-width: 651px) {
+  .site-header nav { gap: 14px; padding-left: 18px; }
+  .site-header nav a { font-size: 12px; }
+}
+
+main.about-page > section { padding-right: 8vw; padding-left: 8vw; }
+main.about-page > section.about-hero {
+  position: relative;
+  min-height: min(840px, 92vh);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  padding-top: 175px;
+  padding-bottom: 90px;
+  background: linear-gradient(90deg, #030913ed 0%, #0309139c 43%, #03091312 100%), linear-gradient(0deg, #030913bd, transparent 55%), url("assets/hero-bora-bora.png") center 48% / cover;
+}
+.about-hero__content { position: relative; z-index: 1; max-width: 850px; }
+.about-hero .tag,
+.about-manifesto .tag,
+.about-outro .tag { margin: 0 0 20px; color: var(--cyan); font-size: 11px; font-weight: 700; letter-spacing: .16em; }
+.about-hero h1,
+.about-manifesto h2,
+.about-outro h2 {
+  margin: 0;
+  color: var(--ice);
+  font: 800 clamp(66px, 9vw, 132px)/.79 "Barlow Condensed", sans-serif;
+  letter-spacing: -.035em;
+}
+.about-hero h1 i,
+.about-manifesto h2 i { color: var(--cyan); font-style: normal; }
+.about-hero__content > p:not(.tag) { max-width: 480px; margin: 24px 0; color: #d7e2ea; font-size: 16px; line-height: 1.65; }
+.about-link { display: inline-flex; align-items: center; gap: 13px; padding: 10px 0; color: var(--cyan); font-size: 14px; font-weight: 700; text-decoration: none; }
+.about-link span { transition: transform .2s ease; }
+.about-link:hover span { transform: translateX(4px); }
+.about-hero__index { position: absolute; right: 8vw; bottom: 34px; color: #eaf3faad; font-size: 10px; letter-spacing: .18em; }
+main.about-page > section.about-manifesto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .75fr); gap: 9vw; align-items: end; background: #07111d; }
+.about-manifesto h2 { font-size: clamp(52px, 6.7vw, 94px); }
+.about-manifesto > p { max-width: 510px; margin: 0; color: #b6c4ce; font-size: 16px; line-height: 1.8; }
+main.about-page > section.about-principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; background: #050a12; }
+.about-principles article { min-height: 240px; padding: 27px 30px 20px 0; border-top: 1px solid #ffffff26; }
+.about-principles article + article { padding-left: 30px; border-left: 1px solid #ffffff1a; }
+.about-principles article > span { color: var(--cyan); font-size: 11px; letter-spacing: .12em; }
+.about-principles h3 { margin: 34px 0 8px; color: var(--ice); font: 700 34px/.95 "Barlow Condensed", sans-serif; text-transform: uppercase; }
+.about-principles p { max-width: 330px; margin: 0; color: #aab9c5; font-size: 13px; line-height: 1.65; }
+main.about-page > section.about-outro { text-align: center; background: radial-gradient(ellipse at 50% 80%, #0b567333, transparent 58%), #081521; }
+.about-outro h2 { font-size: clamp(60px, 8vw, 110px); }
+.about-outro .about-link { margin-top: 24px; }
+@media (max-width: 700px) {
+  main.about-page > section { padding-right: 24px; padding-left: 24px; }
+  main.about-page > section.about-hero { min-height: 720px; padding-top: 150px; padding-bottom: 70px; background-position: 58% center; }
+  .about-hero h1 { font-size: clamp(58px, 16vw, 92px); }
+  .about-hero__content > p:not(.tag) { font-size: 14px; }
+  main.about-page > section.about-manifesto { grid-template-columns: 1fr; gap: 28px; }
+  .about-manifesto h2 { font-size: clamp(50px, 13vw, 76px); }
+  .about-manifesto > p { font-size: 14px; }
+  main.about-page > section.about-principles { grid-template-columns: 1fr; }
+  .about-principles article { min-height: 0; padding: 22px 0 27px; }
+  .about-principles article + article { padding-left: 0; border-left: 0; }
+  .about-principles h3 { margin-top: 18px; }
+  .about-outro h2 { font-size: clamp(58px, 14vw, 84px); }
+}
+
 .world-explorer {
   padding: clamp(72px, 8vw, 118px) 5vw !important;
   background: #050a12 !important;
