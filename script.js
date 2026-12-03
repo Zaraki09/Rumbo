@@ -68,7 +68,7 @@
     try {
       const values = JSON.parse(localStorage.getItem(storageKey)) || [];
       const migrated = values.map((value) =>
-        value === "maldivas" ? "francia" : value === "amalfi" ? "dolomitas" : value,
+        value === "maldivas" ? "francia" : value,
       );
       if (migrated.join("|") !== values.join("|")) setFavorites(migrated);
       return migrated;
@@ -334,20 +334,20 @@
   if (mapElement) {
     const mapStatus = document.querySelector("#worldMapStatus");
     const locations = [
-      { name: "Kioto", aliases: ["Kyoto"], country: "Japón", code: "JP", lat: 35.0116, lng: 135.7681, image: "assets/japan-kyoto.png", description: "Templos, jardines y barrios históricos para descubrir el Japón tradicional.", href: "destino.html?lugar=kioto" },
+      { name: "Kioto", aliases: ["Kyoto"], destinationId: "kioto", country: "Japón", code: "JP", lat: 35.0116, lng: 135.7681, image: "assets/japan-kyoto.png", description: "Templos, jardines y barrios históricos para descubrir el Japón tradicional.", href: "destino.html?lugar=kioto" },
       { name: "Osaka", country: "Japón", code: "JP", lat: 34.6937, lng: 135.5023, image: "assets/japan-osaka.png", description: "Comida callejera, neones y una energía urbana inconfundible.", href: "destino.html?lugar=japon" },
       { name: "Tokio", aliases: ["Tokyo"], country: "Japón", code: "JP", lat: 35.6762, lng: 139.6503, image: "assets/japan-tokyo.png", description: "Barrios, mercados y arquitectura contemporánea en una metrópolis inmensa.", href: "destino.html?lugar=japon" },
       { name: "Roma", aliases: ["Rome"], country: "Italia", code: "IT", lat: 41.9028, lng: 12.4964, image: "assets/italy-rome.png", description: "Ruinas antiguas, plazas monumentales y cocina romana en cada barrio.", href: "destino.html?lugar=italia" },
       { name: "Venecia", aliases: ["Venice"], country: "Italia", code: "IT", lat: 45.4408, lng: 12.3155, image: "assets/italy-venice.png", description: "Canales, palacios y plazas para recorrer a pie o en vaporetto.", href: "destino.html?lugar=italia" },
       { name: "Florencia", aliases: ["Florence"], country: "Italia", code: "IT", lat: 43.7696, lng: 11.2558, image: "assets/italy-florence.png", description: "Arte renacentista, arquitectura y mercados en el corazón de la Toscana.", href: "destino.html?lugar=italia" },
-      { name: "Dolomitas", country: "Italia", code: "IT", lat: 46.4102, lng: 11.8440, image: "assets/dolomitas.png", description: "Rutas alpinas, lagos de montaña y pueblos entre grandes cumbres.", href: "destino.html?lugar=dolomitas" },
-      { name: "Costa Amalfitana", aliases: ["Amalfi"], country: "Italia", code: "IT", lat: 40.6281, lng: 14.4840, image: "assets/amalfi.png", description: "Pueblos costeros, calas y caminos panorámicos junto al Mediterráneo.", href: "destino.html?lugar=amalfi" },
-      { name: "Marrakech", country: "Marruecos", code: "MA", lat: 31.6295, lng: -7.9811, image: "assets/morocco-marrakech.png", description: "La medina, sus zocos, jardines y terrazas al pie del Atlas.", href: "destino.html?lugar=marrakech" },
+      { name: "Dolomitas", destinationId: "dolomitas", country: "Italia", code: "IT", lat: 46.4102, lng: 11.8440, image: "assets/dolomitas.png", description: "Rutas alpinas, lagos de montaña y pueblos entre grandes cumbres.", href: "destino.html?lugar=dolomitas" },
+      { name: "Costa Amalfitana", aliases: ["Amalfi"], destinationId: "amalfi", country: "Italia", code: "IT", lat: 40.6281, lng: 14.4840, image: "assets/amalfi.png", description: "Pueblos costeros, calas y caminos panorámicos junto al Mediterráneo.", href: "destino.html?lugar=amalfi" },
+      { name: "Marrakech", destinationId: "marrakech", country: "Marruecos", code: "MA", lat: 31.6295, lng: -7.9811, image: "assets/morocco-marrakech.png", description: "La medina, sus zocos, jardines y terrazas al pie del Atlas.", href: "destino.html?lugar=marrakech" },
       { name: "Fez", aliases: ["Fes"], country: "Marruecos", code: "MA", lat: 34.0181, lng: -5.0078, image: "assets/morocco-fez.png", description: "Una medina histórica, talleres artesanos y arquitectura medieval.", href: "destino.html?lugar=marruecos" },
       { name: "Chefchaouen", country: "Marruecos", code: "MA", lat: 35.1688, lng: -5.2636, image: "assets/morocco-chefchaouen.png", description: "Calles azules en las montañas del Rif y rutas por el norte marroquí.", href: "destino.html?lugar=marruecos" },
-      { name: "París", aliases: ["Paris"], country: "Francia", code: "FR", lat: 48.8566, lng: 2.3522, image: "assets/france-paris.png", description: "Museos, cafés, arquitectura y barrios históricos a orillas del Sena.", href: "destino.html?lugar=francia" },
-      { name: "Marsella", aliases: ["Marseille"], country: "Francia", code: "FR", lat: 43.2965, lng: 5.3698, image: "assets/france-marseille.png", description: "Un puerto mediterráneo, mercados y calas junto a la ciudad.", href: "destino.html?lugar=francia" },
-      { name: "Niza", aliases: ["Nice"], country: "Francia", code: "FR", lat: 43.7102, lng: 7.2620, image: "assets/france-nice.png", description: "Paseos junto al mar, casco antiguo y acceso a la Costa Azul.", href: "destino.html?lugar=francia" },
+      { name: "París", aliases: ["Paris"], destinationId: "francia", country: "Francia", code: "FR", lat: 48.8566, lng: 2.3522, image: "assets/france-paris.png", description: "Museos, cafés, arquitectura y barrios históricos a orillas del Sena.", href: "destino.html?lugar=francia" },
+      { name: "Marsella", aliases: ["Marseille"], destinationId: "francia", country: "Francia", code: "FR", lat: 43.2965, lng: 5.3698, image: "assets/france-marseille.png", description: "Un puerto mediterráneo, mercados y calas junto a la ciudad.", href: "destino.html?lugar=francia" },
+      { name: "Niza", aliases: ["Nice"], destinationId: "francia", country: "Francia", code: "FR", lat: 43.7102, lng: 7.2620, image: "assets/france-nice.png", description: "Paseos junto al mar, casco antiguo y acceso a la Costa Azul.", href: "destino.html?lugar=francia" },
     ];
     const labelByCode = { JP: "Japón", IT: "Italia", MA: "Marruecos", FR: "Francia" };
     const mapSearch = document.querySelector("#worldSearch");
@@ -415,6 +415,10 @@
       document.querySelector("#worldMapCardDescription").textContent = place.description;
       const link = document.querySelector("#worldMapCardLink");
       link.href = place.href;
+      const favoriteButton = document.querySelector("#worldMapCardFavorite");
+      favoriteButton.hidden = !place.destinationId;
+      if (place.destinationId) favoriteButton.dataset.favorite = place.destinationId;
+      window.dispatchEvent(new CustomEvent("rumbo:map-selection"));
       detailCard.hidden = false;
       showSelectedLabel(place);
     };

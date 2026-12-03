@@ -1,8 +1,11 @@
 node_modules/
 dist/
 .vite/
+supabase/.temp/
+supabase/.branches/
 
 # Local environment files. Keep the example template versioned.
 .env
 .env.*
 !.env.example
+.env_files/

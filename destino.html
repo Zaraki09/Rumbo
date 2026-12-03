@@ -32,6 +32,8 @@
           <p id="country" class="tag"></p>
           <h1 id="name"></h1>
           <p id="intro"></p>
+          <button id="destinationFavorite" class="destination-favorite-button" type="button" aria-pressed="false" hidden>♡ Añadir a favoritos</button>
+          <p id="destinationFavoriteStatus" class="destination-favorite-status" role="status" aria-live="polite"></p>
           <a href="#visitas" class="button">Descubre la guía ↓</a>
         </div>
       </section>
@@ -86,6 +88,7 @@
       </div>
     </footer>
     <script src="destination.js"></script>
-    <script src="navigation.js?v=20261203-1"></script>
+    <script type="module" src="src/destination-favorites.js"></script>
+    <script type="module" src="src/navigation-auth.js"></script>
   </body>
 </html>

@@ -1,0 +1,7 @@
+project_id = "rumbo"
+
+[auth]
+additional_redirect_urls = [
+  "http://localhost:5173/mi-cuenta.html",
+  "http://localhost:5173/nueva-contrasena.html",
+]

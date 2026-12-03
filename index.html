@@ -287,6 +287,7 @@
             <div class="world-map-status" id="worldMapStatus" role="status">Cargando cartografía satelital…</div>
             <article class="world-map-card" id="worldMapCard" aria-live="polite" hidden>
               <button class="world-map-card__close" id="worldMapCardClose" type="button" aria-label="Cerrar ficha">×</button>
+              <button class="world-map-card__favorite favorite-button" id="worldMapCardFavorite" type="button" aria-label="Añadir a favoritos" aria-pressed="false" hidden>♥</button>
               <img id="worldMapCardImage" src="" alt="" />
               <div class="world-map-card__body">
                 <p id="worldMapCardCountry" class="tag"></p>
@@ -416,5 +417,7 @@
     <script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
     <script src="assets/country-centroids.js"></script>
     <script src="script.js?v=20261203-10"></script>
+    <script type="module" src="src/navigation-auth.js"></script>
+    <script type="module" src="src/home-favorites.js"></script>
   </body>
 </html>

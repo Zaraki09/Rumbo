@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Gestiona tus datos personales y favoritos de RUMBO." />
+    <title>Mi cuenta · RUMBO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="auth.css" />
+  </head>
+  <body class="auth-page account-page">
+    <header class="site-header auth-header">
+      <a class="logo" href="index.html#inicio" aria-label="Rumbo, inicio"><img class="logo-image" src="assets/rumbo-logo.png" alt="RUMBO" /></a>
+      <nav class="account-shortcuts" aria-label="Tu cuenta"><a href="favoritos.html">Tus favoritos</a><button type="button" data-sign-out>Cerrar sesión</button></nav>
+    </header>
+    <main class="account-main">
+      <section class="account-heading"><p class="tag">TU ESPACIO RUMBO</p><h1>MI <i>CUENTA.</i></h1><p>Actualiza tus datos y vuelve a los destinos que te inspiran.</p></section>
+      <div class="account-layout">
+        <section class="account-panel" aria-labelledby="profileTitle">
+          <h2 id="profileTitle">Datos personales</h2>
+          <form id="accountForm" class="auth-form">
+            <label for="accountEmail">Correo electrónico</label>
+            <input id="accountEmail" type="email" readonly aria-readonly="true" />
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" autocomplete="given-name" required maxlength="80" />
+            <label for="apellidos">Apellidos</label>
+            <input id="apellidos" name="apellidos" autocomplete="family-name" required maxlength="120" />
+            <button class="auth-submit" type="submit">Guardar cambios</button>
+            <p id="accountStatus" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <aside class="account-panel account-favorites"><p class="tag">TU LISTA PERSONAL</p><h2>Destinos guardados</h2><p>Todos tus favoritos, sincronizados para que puedas consultarlos desde cualquier dispositivo.</p><a class="auth-submit account-favorites-link" href="favoritos.html">Ver mis favoritos</a></aside>
+      </div>
+    </main>
+    <script type="module" src="src/auth-pages.js"></script>
+    <script type="module" src="src/navigation-auth.js"></script>
+  </body>
+</html>

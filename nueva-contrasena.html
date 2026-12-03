@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Define una nueva contraseña para tu cuenta RUMBO." />
+    <title>Nueva contraseña · RUMBO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="auth.css" />
+  </head>
+  <body class="auth-page">
+    <header class="site-header auth-header"><a class="logo" href="index.html#inicio" aria-label="Rumbo, inicio"><img class="logo-image" src="assets/rumbo-logo.png" alt="RUMBO" /></a><a class="auth-header-link" href="iniciar-sesion.html">Iniciar sesión</a></header>
+    <main class="auth-main">
+      <section class="auth-card" aria-labelledby="pageTitle">
+        <p class="tag">UN NUEVO COMIENZO</p>
+        <h1 id="pageTitle">NUEVA<br /><i>CONTRASEÑA.</i></h1>
+        <p class="auth-lead">Elige una contraseña segura para volver a tu cuenta.</p>
+        <form id="newPasswordForm" class="auth-form">
+          <label for="password">Contraseña nueva</label>
+          <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required />
+          <label for="passwordConfirm">Repite la contraseña</label>
+          <input id="passwordConfirm" name="passwordConfirm" type="password" autocomplete="new-password" minlength="8" required />
+          <button class="auth-submit" type="submit">Guardar contraseña</button>
+          <p class="form-message" data-form-message role="status" aria-live="polite" hidden></p>
+        </form>
+      </section>
+    </main>
+    <script type="module" src="src/auth-pages.js"></script>
+  </body>
+</html>

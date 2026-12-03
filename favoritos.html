@@ -31,6 +31,7 @@
       <section aria-labelledby="saved-title">
         <h2 id="saved-title" class="sr-only">Países guardados</h2>
         <div id="favoritesGrid" class="favorites-country-grid"></div>
+        <p id="favoritesStatus" class="form-message" role="status" aria-live="polite"></p>
         <div id="emptyFavorites" class="favorites-empty">
           <p class="tag">AÚN NO HAY NADA GUARDADO</p>
           <h2>EMPIEZA A<br /><i>EXPLORAR.</i></h2>
@@ -39,7 +40,7 @@
         </div>
       </section>
     </main>
-    <script src="favorites.js?v=20261202-4"></script>
-    <script src="navigation.js?v=20261203-1"></script>
+    <script type="module" src="src/favorites-page.js"></script>
+    <script type="module" src="src/navigation-auth.js"></script>
   </body>
 </html>

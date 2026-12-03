@@ -5,11 +5,12 @@
     { id: "kioto", name: "Japón", region: "Asia oriental", description: "Kioto, Osaka y Tokio: tradición, ritmo urbano y paisajes inolvidables.", image: "assets/kioto.png", href: "destino.html?lugar=kioto" },
     { id: "dolomitas", name: "Italia", region: "Europa del sur", description: "Roma, Venecia y Florencia, con Dolomitas y Amalfi por descubrir.", image: "assets/dolomitas.png", href: "destino.html?lugar=dolomitas" },
     { id: "marrakech", name: "Marruecos", region: "Norte de África", description: "Marrakech, Fez y Chefchaouen para dejarse llevar por los sentidos.", image: "assets/marrakech.png", href: "destino.html?lugar=marrakech" },
+    { id: "amalfi", name: "Amalfi", region: "Europa del sur", description: "Costa mediterránea, limoneros y pueblos frente al mar.", image: "assets/amalfi.png", href: "destino.html?lugar=amalfi" },
   ];
   const getFavorites = () => {
     try {
       const values = JSON.parse(localStorage.getItem(storageKey)) || [];
-      const migrated = values.map((value) => value === "maldivas" ? "francia" : value === "amalfi" ? "dolomitas" : value);
+      const migrated = values.map((value) => value === "maldivas" ? "francia" : value);
       if (migrated.join("|") !== values.join("|")) setFavorites(migrated);
       return migrated;
     }
