@@ -726,29 +726,6 @@ section:not(.hero) {
   grid-row: auto;
   padding: 20px;
 }
-.original-destinations .destination-card > .destination-card__image {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.original-destinations .destination-card::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  background: linear-gradient(0deg, #06111df2, transparent 76%);
-  pointer-events: none;
-}
-.original-destinations .destination-card > h3,
-.original-destinations .destination-card > p,
-.original-destinations .destination-card > small,
-.original-destinations .destination-card > .button {
-  position: relative;
-  z-index: 2;
-}
 .original-destinations .maldivas {
   background-image:
     linear-gradient(0deg, rgba(6, 27, 30, 0.84), transparent 74%),
@@ -1709,4 +1686,18 @@ main.about-page > section.about-outro { text-align: center; background: radial-g
 
 /* Filtros legibles sin necesidad de pasar el cursor. */
 .filters button{color:#dcebf6!important}.filters .active{color:#02121d!important}
+
+/* Imágenes directas y estables en las tarjetas y el fondo del hero. */
+.cinematic-hero::before { z-index: 1; }
+.cinematic-hero::after { display: none; }
+.hero-background-image {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: hero-zoom 15s ease-out both;
+  pointer-events: none;
+}
 

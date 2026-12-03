@@ -40,7 +40,8 @@
       </nav>
     </header>
     <main>
-      <section class="hero cinematic-hero" id="inicio" style="--hero-image: url('assets/kioto.png')">
+      <section class="hero cinematic-hero" id="inicio">
+        <img class="hero-background-image" id="heroBackgroundImage" src="./assets/kioto.png" alt="" aria-hidden="true" />
         <div class="hero-content">
           <div class="hero-counter"><span id="heroCurrent">01</span><span>/</span><span id="heroTotal">04</span></div>
           <p class="hero-eyebrow" id="heroEyebrow">ASIA ORIENTAL · ISLAS DEL PACÍFICO</p>
@@ -131,11 +132,10 @@
         >
           <article
             class="destination-card card francia big country-card"
-            style="--image: url('./assets/france-paris.png')"
+            style="background-image: linear-gradient(0deg, rgba(6, 27, 30, .84), transparent 74%), url('./assets/france-paris.png')"
             data-country="francia"
             data-category="europa"
           >
-            <img class="destination-card__image" src="./assets/france-paris.png" alt="" aria-hidden="true" />
             <button class="favorite-button" type="button" data-favorite="francia" aria-label="Añadir Francia a favoritos" aria-pressed="false">♥</button>
             <h3>Francia</h3>
             <p>París, Marsella y Niza: tres maneras de mirar Francia.</p>
@@ -144,11 +144,10 @@
           </article>
           <article
             class="destination-card card kioto country-card"
-            style="--image: url('./assets/kioto.png')"
+            style="background-image: linear-gradient(0deg, rgba(28, 17, 13, .84), transparent 74%), url('./assets/kioto.png')"
             data-country="japon"
             data-category="asia"
           >
-            <img class="destination-card__image" src="./assets/kioto.png" alt="" aria-hidden="true" />
             <button
               class="favorite-button"
               type="button"
@@ -165,11 +164,10 @@
           </article>
           <article
             class="destination-card card dolomitas country-card"
-            style="--image: url('./assets/dolomitas.png')"
+            style="background-image: linear-gradient(0deg, rgba(8, 28, 31, .84), transparent 74%), url('./assets/amalfi.png')"
             data-country="italia"
             data-category="europa"
           >
-            <img class="destination-card__image" src="./assets/dolomitas.png" alt="" aria-hidden="true" />
             <button
               class="favorite-button"
               type="button"
@@ -186,11 +184,10 @@
           </article>
           <article
             class="destination-card card marrakech country-card"
-            style="--image: url('./assets/marrakech.png')"
+            style="background-image: linear-gradient(0deg, rgba(57, 22, 13, .84), transparent 74%), url('./assets/marrakech.png')"
             data-country="marruecos"
             data-category="africa"
           >
-            <img class="destination-card__image" src="./assets/marrakech.png" alt="" aria-hidden="true" />
             <button
               class="favorite-button"
               type="button"
@@ -207,11 +204,10 @@
           </article>
           <article hidden
             class="destination-card card amalfi"
-            style="--image: url('./assets/amalfi.png')"
+            style="background-image: linear-gradient(0deg, rgba(11, 30, 38, .84), transparent 74%), url('./assets/amalfi.png')"
             data-id="amalfi"
             data-category="europa"
           >
-            <img class="destination-card__image" src="./assets/amalfi.png" alt="" aria-hidden="true" />
             <button
               class="favorite-button"
               type="button"

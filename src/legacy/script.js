@@ -221,9 +221,10 @@
     { id: "japon", title: "JAPÓN", eyebrow: "ASIA ORIENTAL · ISLAS DEL PACÍFICO", description: "Entre templos milenarios, neones de Tokio y cerezos en flor, Japón es un mundo donde tradición y futuro se encuentran.", image: "assets/kioto.png", cards: [{ label: "Kioto", image: "assets/japan-kyoto.png", destination: "kioto" }, { label: "Osaka", image: "assets/japan-osaka.png" }, { label: "Tokio", image: "assets/japan-tokyo.png" }] },
     { id: "italia", title: "ITALIA", eyebrow: "EUROPA DEL SUR · MEDITERRÁNEO", description: "Visita las ruinas de Roma, el arte de Florencia y los canales de Venecia, y disfruta de una gastronomía distinta en cada región.", image: "assets/amalfi.png", cards: [{ label: "Roma", image: "assets/italy-rome.png" }, { label: "Venecia", image: "assets/italy-venice.png" }, { label: "Florencia", image: "assets/italy-florence.png" }] },
     { id: "marruecos", title: "MARRUECOS", eyebrow: "NORTE DE ÁFRICA · ATLÁNTICO Y ATLAS", description: "Recorre las medinas y los zocos de Marrakech y Fez, prueba la cocina local y explora las montañas del Atlas o el Sáhara.", image: "assets/marrakech.png", cards: [{ label: "Marrakech", image: "assets/morocco-marrakech.png", destination: "marrakech" }, { label: "Fez", image: "assets/morocco-fez.png" }, { label: "Chefchaouen", image: "assets/morocco-chefchaouen.png" }] },
-    { id: "francia", title: "FRANCIA", eyebrow: "EUROPA OCCIDENTAL · MEDITERRÁNEO", description: "Descubre los museos y monumentos de París, los pueblos históricos de Provenza y las playas de la Riviera francesa.", image: "assets/hero-bora-bora.png", cards: [{ label: "París", image: "assets/france-paris.png" }, { label: "Marsella", image: "assets/france-marseille.png" }, { label: "Niza", image: "assets/france-nice.png" }] },
+    { id: "francia", title: "FRANCIA", eyebrow: "EUROPA OCCIDENTAL · MEDITERRÁNEO", description: "Descubre los museos y monumentos de París, los pueblos históricos de Provenza y las playas de la Riviera francesa.", image: "assets/france-paris.png", cards: [{ label: "París", image: "assets/france-paris.png" }, { label: "Marsella", image: "assets/france-marseille.png" }, { label: "Niza", image: "assets/france-nice.png" }] },
   ];
   const hero = document.querySelector(".cinematic-hero");
+  const heroBackground = document.querySelector("#heroBackgroundImage");
   const heroCurrent = document.querySelector("#heroCurrent");
   const heroTotal = document.querySelector("#heroTotal");
   const heroTitle = document.querySelector("#heroTitle");
@@ -241,7 +242,9 @@
     if (!item || !hero) return;
     hero.classList.add("is-changing");
     window.setTimeout(() => {
-      hero.style.setProperty("--hero-image", `url('${item.image}')`);
+      const nextBackground = new Image();
+      nextBackground.onload = () => { heroBackground.src = nextBackground.src; };
+      nextBackground.src = item.image;
       heroTitle.textContent = item.title;
       heroEyebrow.textContent = item.eyebrow;
       heroDescription.textContent = item.description;
