@@ -1,4 +1,37 @@
 ﻿const data = {
+  japon: {
+    name: "Japón",
+    country: "JAPÓN · ASIA ORIENTAL",
+    image: "assets/japan-tokyo.png",
+    intro: "Templos y jardines históricos conviven con los neones de Tokio, la cocina regional y una red ferroviaria que facilita recorrer el país.",
+    season: "Marzo — mayo / octubre — noviembre",
+    duration: "10 — 14 días",
+    style: "Cultura, ciudades y gastronomía",
+    tip: "Combina Tokio, Kioto y Osaka en tren; reserva con antelación los alojamientos durante la temporada de sakura y el otoño.",
+    places: [["Tokio", "Barrios, mercados, museos y una escena gastronómica muy variada."], ["Kioto", "Templos, santuarios, jardines y calles históricas."], ["Osaka", "Castillo, vida nocturna y especialidades como takoyaki y okonomiyaki."]],
+  },
+  italia: {
+    name: "Italia",
+    country: "ITALIA · EUROPA",
+    image: "assets/italy-rome.png",
+    intro: "Ruinas romanas, arte renacentista, pueblos costeros y una cocina que cambia de región en región permiten combinar ciudades y paisajes.",
+    season: "Abril — junio / septiembre — octubre",
+    duration: "7 — 14 días",
+    style: "Cultura, gastronomía y costa",
+    tip: "Elige una región por viaje o enlaza ciudades en tren; en verano, reserva con tiempo alojamientos y entradas.",
+    places: [["Roma", "El Coliseo, el Foro, plazas históricas y barrios llenos de vida."], ["Venecia", "Canales, palacios y plazas para recorrer a pie o en vaporetto."], ["Florencia", "Arte renacentista, mercados y acceso a los pueblos de la Toscana."]],
+  },
+  marruecos: {
+    name: "Marruecos",
+    country: "MARRUECOS · NORTE DE ÁFRICA",
+    image: "assets/morocco-marrakech.png",
+    intro: "Medinas históricas, mercados, arquitectura artesanal y rutas que conectan el Atlas, el desierto y la costa atlántica.",
+    season: "Marzo — mayo / septiembre — noviembre",
+    duration: "7 — 10 días",
+    style: "Cultura, mercados y naturaleza",
+    tip: "Reserva varias noches por ciudad y comprueba los tiempos de carretera antes de enlazar regiones distantes.",
+    places: [["Marrakech", "La medina, los zocos, el Jardín Majorelle y terrazas con vistas al Atlas."], ["Fez", "Una medina medieval, talleres artesanos y arquitectura histórica."], ["Chefchaouen", "Calles azules en las montañas del Rif y rutas por el norte marroquí."]],
+  },
   francia: {
     name: "Francia",
     country: "EUROPA OCCIDENTAL · EUROPA",
@@ -73,7 +106,7 @@
   },
   marrakech: {
     name: "Marrakech",
-    country: "MARRUECOS · EUROPA",
+    country: "MARRUECOS · NORTE DE ÁFRICA",
     image: "assets/marrakech.png",
     intro:
       "Una ciudad de patios secretos, especias, azoteas y una energía que convierte cada paseo en descubrimiento.",

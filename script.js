@@ -218,13 +218,14 @@
 
   // Hero de países: las fichas reales siguen siendo los únicos enlaces internos.
   const heroCountries = [
-    { id: "japon", title: "JAPÓN", eyebrow: "ASIA ORIENTAL · ISLAS DEL PACÍFICO", description: "Tradición milenaria, ciudades de luz y paisajes que invitan a descubrir el mundo con otros ojos.", image: "assets/kioto.png", cards: [{ label: "Kioto", image: "assets/japan-kyoto.png", destination: "kioto" }, { label: "Osaka", image: "assets/japan-osaka.png" }, { label: "Tokio", image: "assets/japan-tokyo.png" }] },
-    { id: "italia", title: "ITALIA", eyebrow: "EUROPA DEL SUR · MEDITERRÁNEO", description: "De las cimas alpinas a la costa luminosa: una colección de rutas hechas para saborear el camino.", image: "assets/amalfi.png", cards: [{ label: "Roma", image: "assets/italy-rome.png" }, { label: "Venecia", image: "assets/italy-venice.png" }, { label: "Florencia", image: "assets/italy-florence.png" }] },
-    { id: "marruecos", title: "MARRUECOS", eyebrow: "NORTE DE ÁFRICA · ATLÁNTICO Y ATLAS", description: "Color, hospitalidad y horizontes cambiantes en un país que despierta todos los sentidos.", image: "assets/marrakech.png", cards: [{ label: "Marrakech", image: "assets/morocco-marrakech.png", destination: "marrakech" }, { label: "Fez", image: "assets/morocco-fez.png" }, { label: "Chefchaouen", image: "assets/morocco-chefchaouen.png" }] },
-    { id: "francia", title: "FRANCIA", eyebrow: "EUROPA OCCIDENTAL · MEDITERRÁNEO", description: "Elegancia urbana, puertos llenos de vida y una costa luminosa para descubrir a otro ritmo.", image: "assets/hero-bora-bora.png", cards: [{ label: "París", image: "assets/france-paris.png" }, { label: "Marsella", image: "assets/france-marseille.png" }, { label: "Niza", image: "assets/france-nice.png" }] },
+    { id: "japon", title: "JAPÓN", eyebrow: "ASIA ORIENTAL · ISLAS DEL PACÍFICO", description: "Entre templos milenarios, neones de Tokio y cerezos en flor, Japón es un mundo donde tradición y futuro se encuentran.", image: "assets/kioto.png", cards: [{ label: "Kioto", image: "assets/japan-kyoto.png", destination: "kioto" }, { label: "Osaka", image: "assets/japan-osaka.png" }, { label: "Tokio", image: "assets/japan-tokyo.png" }] },
+    { id: "italia", title: "ITALIA", eyebrow: "EUROPA DEL SUR · MEDITERRÁNEO", description: "Visita las ruinas de Roma, el arte de Florencia y los canales de Venecia, y disfruta de una gastronomía distinta en cada región.", image: "assets/amalfi.png", cards: [{ label: "Roma", image: "assets/italy-rome.png" }, { label: "Venecia", image: "assets/italy-venice.png" }, { label: "Florencia", image: "assets/italy-florence.png" }] },
+    { id: "marruecos", title: "MARRUECOS", eyebrow: "NORTE DE ÁFRICA · ATLÁNTICO Y ATLAS", description: "Recorre las medinas y los zocos de Marrakech y Fez, prueba la cocina local y explora las montañas del Atlas o el Sáhara.", image: "assets/marrakech.png", cards: [{ label: "Marrakech", image: "assets/morocco-marrakech.png", destination: "marrakech" }, { label: "Fez", image: "assets/morocco-fez.png" }, { label: "Chefchaouen", image: "assets/morocco-chefchaouen.png" }] },
+    { id: "francia", title: "FRANCIA", eyebrow: "EUROPA OCCIDENTAL · MEDITERRÁNEO", description: "Descubre los museos y monumentos de París, los pueblos históricos de Provenza y las playas de la Riviera francesa.", image: "assets/hero-bora-bora.png", cards: [{ label: "París", image: "assets/france-paris.png" }, { label: "Marsella", image: "assets/france-marseille.png" }, { label: "Niza", image: "assets/france-nice.png" }] },
   ];
   const hero = document.querySelector(".cinematic-hero");
   const heroCurrent = document.querySelector("#heroCurrent");
+  const heroTotal = document.querySelector("#heroTotal");
   const heroTitle = document.querySelector("#heroTitle");
   const heroEyebrow = document.querySelector("#heroEyebrow");
   const heroDescription = document.querySelector("#heroDescription");
@@ -234,6 +235,7 @@
   const heroCardLabels = [document.querySelector("#heroCardMainLabel"), document.querySelector("#heroCardTopLabel"), document.querySelector("#heroCardBottomLabel")];
   const heroCards = [...document.querySelectorAll(".hero-card:not(.hero-extra)")];
   let heroIndex = 0;
+  if (heroTotal) heroTotal.textContent = String(heroCountries.length).padStart(2, "0");
   function setHero(index) {
     const item = heroCountries[index];
     if (!item || !hero) return;
@@ -326,6 +328,293 @@
   hero?.setAttribute("tabindex", "0");
   setHero(0);
   document.querySelector("#year").textContent = new Date().getFullYear();
+
+  // RUMBO WORLD EXPLORER: local destination data + satellite tiles.
+  const mapElement = document.querySelector("#worldMap");
+  if (mapElement) {
+    const mapStatus = document.querySelector("#worldMapStatus");
+    const locations = [
+      { name: "Kioto", aliases: ["Kyoto"], country: "Japón", code: "JP", lat: 35.0116, lng: 135.7681, image: "assets/japan-kyoto.png", description: "Templos, jardines y barrios históricos para descubrir el Japón tradicional.", href: "destino.html?lugar=kioto" },
+      { name: "Osaka", country: "Japón", code: "JP", lat: 34.6937, lng: 135.5023, image: "assets/japan-osaka.png", description: "Comida callejera, neones y una energía urbana inconfundible.", href: "destino.html?lugar=japon" },
+      { name: "Tokio", aliases: ["Tokyo"], country: "Japón", code: "JP", lat: 35.6762, lng: 139.6503, image: "assets/japan-tokyo.png", description: "Barrios, mercados y arquitectura contemporánea en una metrópolis inmensa.", href: "destino.html?lugar=japon" },
+      { name: "Roma", aliases: ["Rome"], country: "Italia", code: "IT", lat: 41.9028, lng: 12.4964, image: "assets/italy-rome.png", description: "Ruinas antiguas, plazas monumentales y cocina romana en cada barrio.", href: "destino.html?lugar=italia" },
+      { name: "Venecia", aliases: ["Venice"], country: "Italia", code: "IT", lat: 45.4408, lng: 12.3155, image: "assets/italy-venice.png", description: "Canales, palacios y plazas para recorrer a pie o en vaporetto.", href: "destino.html?lugar=italia" },
+      { name: "Florencia", aliases: ["Florence"], country: "Italia", code: "IT", lat: 43.7696, lng: 11.2558, image: "assets/italy-florence.png", description: "Arte renacentista, arquitectura y mercados en el corazón de la Toscana.", href: "destino.html?lugar=italia" },
+      { name: "Dolomitas", country: "Italia", code: "IT", lat: 46.4102, lng: 11.8440, image: "assets/dolomitas.png", description: "Rutas alpinas, lagos de montaña y pueblos entre grandes cumbres.", href: "destino.html?lugar=dolomitas" },
+      { name: "Costa Amalfitana", aliases: ["Amalfi"], country: "Italia", code: "IT", lat: 40.6281, lng: 14.4840, image: "assets/amalfi.png", description: "Pueblos costeros, calas y caminos panorámicos junto al Mediterráneo.", href: "destino.html?lugar=amalfi" },
+      { name: "Marrakech", country: "Marruecos", code: "MA", lat: 31.6295, lng: -7.9811, image: "assets/morocco-marrakech.png", description: "La medina, sus zocos, jardines y terrazas al pie del Atlas.", href: "destino.html?lugar=marrakech" },
+      { name: "Fez", aliases: ["Fes"], country: "Marruecos", code: "MA", lat: 34.0181, lng: -5.0078, image: "assets/morocco-fez.png", description: "Una medina histórica, talleres artesanos y arquitectura medieval.", href: "destino.html?lugar=marruecos" },
+      { name: "Chefchaouen", country: "Marruecos", code: "MA", lat: 35.1688, lng: -5.2636, image: "assets/morocco-chefchaouen.png", description: "Calles azules en las montañas del Rif y rutas por el norte marroquí.", href: "destino.html?lugar=marruecos" },
+      { name: "París", aliases: ["Paris"], country: "Francia", code: "FR", lat: 48.8566, lng: 2.3522, image: "assets/france-paris.png", description: "Museos, cafés, arquitectura y barrios históricos a orillas del Sena.", href: "destino.html?lugar=francia" },
+      { name: "Marsella", aliases: ["Marseille"], country: "Francia", code: "FR", lat: 43.2965, lng: 5.3698, image: "assets/france-marseille.png", description: "Un puerto mediterráneo, mercados y calas junto a la ciudad.", href: "destino.html?lugar=francia" },
+      { name: "Niza", aliases: ["Nice"], country: "Francia", code: "FR", lat: 43.7102, lng: 7.2620, image: "assets/france-nice.png", description: "Paseos junto al mar, casco antiguo y acceso a la Costa Azul.", href: "destino.html?lugar=francia" },
+    ];
+    const labelByCode = { JP: "Japón", IT: "Italia", MA: "Marruecos", FR: "Francia" };
+    const mapSearch = document.querySelector("#worldSearch");
+    const searchForm = document.querySelector("#worldSearchForm");
+    const resultsElement = document.querySelector("#worldSearchResults");
+    const listElement = document.querySelector("#worldDestinationList");
+    const filterElement = document.querySelector("#worldCountryFilters");
+    const countElement = document.querySelector("#worldDestinationCount");
+    const detailCard = document.querySelector("#worldMapCard");
+    const countryData = window.RUMBO_COUNTRY_CENTROIDS || [];
+    const normalize = (value) => String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es").trim();
+    const localizedCountries = countryData.map((item) => {
+      let localized = item.name;
+      try { localized = new Intl.DisplayNames(["es"], { type: "region" }).of(item.iso2) || item.name; } catch { /* use source label */ }
+      if (item.iso2 === "XK") localized = "Kosovo";
+      return { ...item, localized };
+    });
+    let activeCountry = "TODOS";
+    let map;
+    let worldBounds;
+    let worldResetZoom = 2.7;
+    let clusters;
+    let selectedMarker = null;
+    const markers = new Map();
+    const setStatus = (message, isError = false) => {
+      mapStatus.textContent = message;
+      mapStatus.hidden = !message;
+      mapStatus.classList.toggle("is-error", isError);
+    };
+    const resetWorldView = () => {
+      if (map) map.flyTo([0, 0], worldResetZoom, { duration: 1.1 });
+    };
+    const focusCity = (place) => {
+      const target = L.latLng(place.lat, place.lng);
+      const targetZoom = Math.min(8, map.getMaxZoom());
+      if (map.getZoom() >= targetZoom) map.panTo(target, { animate: true, duration: 1.1 });
+      else map.flyTo(target, targetZoom, { duration: 1.1 });
+    };
+    const destinationsFor = (country) => locations.filter((item) => item.country === country);
+    const clearSelectedLabel = () => {
+      if (selectedMarker?.isTooltipOpen()) selectedMarker.closeTooltip();
+      selectedMarker = null;
+    };
+    const showSelectedLabel = (place) => {
+      const marker = markers.get(place.name);
+      if (!marker) return;
+      if (selectedMarker && selectedMarker !== marker) selectedMarker.closeTooltip();
+      if (!marker.getTooltip()) {
+        marker.bindTooltip(place.name, {
+          permanent: true,
+          direction: "top",
+          offset: [0, -10],
+          className: "world-city-label",
+          opacity: 1,
+        });
+      }
+      marker.openTooltip();
+      selectedMarker = marker;
+    };
+    const showDetail = (place) => {
+      document.querySelector("#worldMapCardImage").src = place.image;
+      document.querySelector("#worldMapCardImage").alt = `${place.name}, ${place.country}`;
+      document.querySelector("#worldMapCardCountry").textContent = place.country.toUpperCase();
+      document.querySelector("#worldMapCardName").textContent = place.name;
+      document.querySelector("#worldMapCardDescription").textContent = place.description;
+      const link = document.querySelector("#worldMapCardLink");
+      link.href = place.href;
+      detailCard.hidden = false;
+      showSelectedLabel(place);
+    };
+    const selectLocation = (place, fromCluster = false) => {
+      const marker = markers.get(place.name);
+      if (fromCluster && marker && clusters) {
+        clusters.zoomToShowLayer(marker, () => {
+          focusCity(place);
+          showDetail(place);
+        });
+        return;
+      }
+      activeCountry = place.country;
+      renderFilters();
+      renderDestinations();
+      focusCity(place);
+      showDetail(place);
+      setStatus(`${place.name} · ${place.country}`);
+      window.setTimeout(() => setStatus(""), 2400);
+    };
+    const renderDestinations = () => {
+      const visible = activeCountry === "TODOS" ? locations : destinationsFor(activeCountry);
+      if (clusters && markers.size) {
+        clusters.clearLayers();
+        visible.forEach((place) => clusters.addLayer(markers.get(place.name)));
+      }
+      listElement.innerHTML = visible.map((place) => `<button class="world-destination-button" type="button" data-location="${escapeHTML(place.name)}"><img src="${escapeHTML(place.image)}" alt="" loading="lazy" /><span><b>${escapeHTML(place.name)}</b><small>${escapeHTML(place.country)}</small></span><em aria-hidden="true">↗</em></button>`).join("");
+      countElement.textContent = `${visible.length} ${visible.length === 1 ? "lugar" : "lugares"}`;
+    };
+    const renderFilters = () => {
+      const countries = ["TODOS", ...Object.keys(labelByCode).map((code) => labelByCode[code])];
+      filterElement.innerHTML = countries.map((country) => `<button type="button" class="world-country-filter" data-country="${escapeHTML(country)}" aria-pressed="${activeCountry === country}">${country === "TODOS" ? "Todos" : escapeHTML(country)}</button>`).join("");
+    };
+    const focusCountry = (country) => {
+      const places = destinationsFor(country);
+      activeCountry = country;
+      renderFilters();
+      renderDestinations();
+      if (places.length) {
+        const bounds = L.latLngBounds(places.map((place) => [place.lat, place.lng]));
+        map.flyToBounds(bounds, { padding: [55, 55], maxZoom: 6, duration: 1.1 });
+        setStatus(`${places.length} destinos disponibles en ${country}`);
+      } else {
+        const centroid = localizedCountries.find((entry) => normalize(entry.localized) === normalize(country) || normalize(entry.name) === normalize(country));
+        if (centroid) map.flyTo([centroid.lat, centroid.lng], 4.5, { duration: 1.1 });
+        setStatus(`RUMBO aún no tiene destinos disponibles en ${country}.`, true);
+      }
+      detailCard.hidden = true;
+      clearSelectedLabel();
+      window.setTimeout(() => { if (!mapStatus.classList.contains("is-error")) setStatus(""); }, 3500);
+    };
+    const makeSearchResults = (term) => {
+      const query = normalize(term);
+      if (!query) { resultsElement.hidden = true; mapSearch.setAttribute("aria-expanded", "false"); return []; }
+      const cities = locations.filter((place) => [place.name, place.country, ...(place.aliases || [])].some((value) => normalize(value).includes(query))).map((place) => ({ type: "city", title: place.name, subtitle: place.country, place }));
+      const countries = localizedCountries.filter((country) => normalize(country.localized).includes(query) || normalize(country.name).includes(query)).slice(0, 7).map((country) => ({ type: "country", title: country.localized, subtitle: destinationsFor(labelByCode[country.iso2] || "").length ? "Destinos disponibles" : "Explorar en el mapa", country }));
+      const results = [...cities, ...countries].slice(0, 8);
+      resultsElement.innerHTML = results.length ? results.map((item, index) => `<button type="button" class="world-search-result" role="option" data-result-index="${index}"><span>${escapeHTML(item.title)}<small>${escapeHTML(item.subtitle)}</small></span><b aria-hidden="true">${item.type === "city" ? "↗" : "⌖"}</b></button>`).join("") : `<div class="world-search-empty">No encontramos ese país o ciudad. Prueba con otro nombre.</div>`;
+      resultsElement.hidden = false;
+      mapSearch.setAttribute("aria-expanded", "true");
+      resultsElement._results = results;
+      return results;
+    };
+    const chooseResult = (result) => {
+      if (!result) return;
+      resultsElement.hidden = true;
+      mapSearch.setAttribute("aria-expanded", "false");
+      mapSearch.value = result.title;
+      if (result.type === "city") selectLocation(result.place);
+      else focusCountry(labelByCode[result.country.iso2] || result.country.localized);
+    };
+
+    renderFilters();
+    renderDestinations();
+    document.querySelector("#worldZoomIn").addEventListener("click", () => map?.zoomIn());
+    document.querySelector("#worldZoomOut").addEventListener("click", () => map?.zoomOut());
+    document.querySelector("#worldMapReset").addEventListener("click", () => {
+      activeCountry = "TODOS";
+      renderFilters();
+      renderDestinations();
+      detailCard.hidden = true;
+      clearSelectedLabel();
+      resetWorldView();
+      setStatus("");
+    });
+    document.querySelector("#worldMapCardClose").addEventListener("click", () => { detailCard.hidden = true; clearSelectedLabel(); });
+    listElement.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-location]");
+      if (button) {
+        const place = locations.find((item) => item.name === button.dataset.location);
+        if (place) selectLocation(place);
+      }
+    });
+    filterElement.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-country]");
+      if (!button) return;
+      if (button.dataset.country === "TODOS") {
+        activeCountry = "TODOS";
+        renderFilters();
+        renderDestinations();
+        resetWorldView();
+        setStatus("");
+      } else focusCountry(button.dataset.country);
+    });
+    mapSearch.addEventListener("input", () => makeSearchResults(mapSearch.value));
+    searchForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const results = makeSearchResults(mapSearch.value);
+      if (results.length) chooseResult(results[0]);
+    });
+    resultsElement.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-result-index]");
+      if (button) chooseResult(resultsElement._results?.[Number(button.dataset.resultIndex)]);
+    });
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".world-search" ) && !event.target.closest(".world-search-results")) {
+        resultsElement.hidden = true;
+        mapSearch.setAttribute("aria-expanded", "false");
+      }
+    });
+    mapSearch.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") { resultsElement.hidden = true; mapSearch.setAttribute("aria-expanded", "false"); }
+      if (event.key === "ArrowDown" && !resultsElement.hidden) { event.preventDefault(); resultsElement.querySelector("button")?.focus(); }
+    });
+
+    if (!window.L || typeof L.markerClusterGroup !== "function") {
+      setStatus("No se pudo cargar el mapa. Comprueba tu conexión y vuelve a cargar la página.", true);
+    } else {
+      worldBounds = L.latLngBounds([[-85.05112878, -180], [85.05112878, 180]]);
+      map = L.map(mapElement, {
+        zoomControl: false,
+        worldCopyJump: false,
+        minZoom: 0,
+        maxZoom: 8,
+        maxBounds: worldBounds,
+        maxBoundsViscosity: 1,
+        zoomSnap: 1,
+        scrollWheelZoom: true,
+        touchZoom: true,
+        dragging: true,
+        tap: true,
+      });
+      worldResetZoom = Math.ceil(map.getBoundsZoom(worldBounds, true));
+      map.setMinZoom(worldResetZoom);
+      map.setView([0, 0], worldResetZoom, { animate: false });
+      const satelliteUrl = "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_NextGeneration/default/2004-08-01/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg";
+      const satelliteFallback = L.tileLayer(satelliteUrl, {
+        minZoom: 0,
+        maxNativeZoom: 2,
+        maxZoom: 8,
+        noWrap: true,
+        keepBuffer: 5,
+        updateWhenIdle: false,
+        updateWhenZooming: false,
+      });
+      satelliteFallback.addTo(map);
+      const satelliteLayer = L.tileLayer(satelliteUrl, {
+        minZoom: 0,
+        maxNativeZoom: 8,
+        maxZoom: 8,
+        noWrap: true,
+        keepBuffer: 5,
+        updateWhenIdle: false,
+        updateWhenZooming: false,
+        attribution: "Imágenes de <a href=\"https://earthdata.nasa.gov/data/instruments/gibs\" target=\"_blank\" rel=\"noopener noreferrer\">NASA GIBS (ESDIS)</a>; Blue Marble: Next Generation, NASA Earth Observatory.",
+      });
+      let tileErrorCount = 0;
+      satelliteLayer.on("load", () => {
+        tileErrorCount = 0;
+        setStatus("");
+      });
+      satelliteLayer.on("tileerror", () => {
+        tileErrorCount += 1;
+        if (tileErrorCount >= 5) setStatus("La cartografía no responde. Revisa la conexión e inténtalo de nuevo.", true);
+      });
+      satelliteLayer.addTo(map);
+      clusters = L.markerClusterGroup({
+        showCoverageOnHover: false,
+        spiderfyOnMaxZoom: true,
+        zoomToBoundsOnClick: true,
+        maxClusterRadius: 54,
+        iconCreateFunction: (cluster) => L.divIcon({ className: "world-cluster-icon", html: `<span>${cluster.getChildCount()}</span>`, iconSize: [42, 42], iconAnchor: [21, 21] }),
+      });
+      locations.forEach((place) => {
+        const marker = L.marker([place.lat, place.lng], { title: `${place.name}, ${place.country}`, icon: L.divIcon({ className: "world-marker-icon", html: "<span></span>", iconSize: [22, 22], iconAnchor: [11, 11] }) });
+        marker.on("click", () => selectLocation(place, true));
+        markers.set(place.name, marker);
+        clusters.addLayer(marker);
+      });
+      map.addLayer(clusters);
+      renderDestinations();
+      map.on("resize", () => {
+        worldResetZoom = Math.ceil(map.getBoundsZoom(worldBounds, true));
+        map.setMinZoom(worldResetZoom);
+        if (map.getZoom() < worldResetZoom) map.setZoom(worldResetZoom, { animate: false });
+        map.panInsideBounds(worldBounds, { animate: false });
+      });
+      window.setTimeout(() => map.invalidateSize(), 100);
+    }
+  }
 
   const banner = document.querySelector("#cookieBanner");
   const modal = document.querySelector("#cookieModal");

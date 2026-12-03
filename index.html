@@ -11,16 +11,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;700&family=Kaushan+Script&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=20261202-10" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+    <link rel="stylesheet" href="styles.css?v=20261203-25" />
   </head>
   <body>
     <header class="site-header">
       <a class="logo" href="#inicio" aria-label="Rumbo, inicio"
-        >RUMBO<span>·</span></a
-      >
+        ><img class="logo-image" src="assets/rumbo-logo.png" alt="Rumbo" /></a>
       <button
         id="menuBtn"
         class="menu-btn"
@@ -41,11 +42,11 @@
     <main>
       <section class="hero cinematic-hero" id="inicio" style="--hero-image: url('assets/kioto.png')">
         <div class="hero-content">
-          <div class="hero-counter"><span id="heroCurrent">01</span><span>/</span><span>05</span></div>
+          <div class="hero-counter"><span id="heroCurrent">01</span><span>/</span><span id="heroTotal">04</span></div>
           <p class="hero-eyebrow" id="heroEyebrow">ASIA ORIENTAL · ISLAS DEL PACÍFICO</p>
           <h1 id="heroTitle">JAPÓN</h1>
-          <p class="hero-description" id="heroDescription">Tradición milenaria, ciudades de luz y paisajes que invitan a descubrir el mundo con otros ojos.</p>
-          <div class="hero-actions"><a id="heroExplore" class="button" href="#destinos">Explorar país <span aria-hidden="true">→</span></a><a class="hero-link" href="#destinos">Ver países</a></div>
+          <p class="hero-description" id="heroDescription">Entre templos milenarios, neones de Tokio y cerezos en flor, Japón es un mundo donde tradición y futuro se encuentran.</p>
+          <div class="hero-actions"><a id="heroExplore" class="button" href="#destinos">Explorar país <span aria-hidden="true">→</span></a></div>
         </div>
         <div class="hero-deck" aria-label="Destinos destacados">
           <a
@@ -54,7 +55,7 @@
             aria-label="Descubrir Francia"
           >
             <img id="heroCardMainImage" src="assets/kioto.png" alt="Templos y naturaleza en Japón" />
-            <span><b id="heroCardMainLabel">Kioto</b><em>01</em></span>
+            <span><b id="heroCardMainLabel">Kioto</b></span>
           </a>
           <a
             class="hero-card top hero-photo photo-kioto"
@@ -62,7 +63,7 @@
             aria-label="Descubrir Kioto"
           >
             <img id="heroCardTopImage" src="assets/kioto.png" alt="Paisaje de Japón" />
-            <span><b id="heroCardTopLabel">Japón</b><em>02</em></span>
+            <span><b id="heroCardTopLabel">Japón</b></span>
           </a>
           <a
             class="hero-card bottom hero-photo photo-dolomitas"
@@ -70,7 +71,7 @@
             aria-label="Descubrir Dolomitas"
           >
             <img id="heroCardBottomImage" src="assets/kioto.png" alt="Detalle de Japón" />
-            <span><b id="heroCardBottomLabel">Descubrir Japón</b><em>03</em></span>
+            <span><b id="heroCardBottomLabel">Descubrir Japón</b></span>
           </a>
           <a
             class="hero-card hero-extra photo-marrakech"
@@ -81,7 +82,7 @@
               src="assets/marrakech.png"
               alt="Arquitectura y colores de Marrakech"
             />
-            <span><b>Marrakech</b><em>04</em></span>
+            <span><b>Marrakech</b></span>
           </a>
           <a
             class="hero-card hero-extra photo-amalfi"
@@ -92,7 +93,7 @@
               src="assets/amalfi.png"
               alt="Costa de Amalfi junto al Mediterráneo"
             />
-            <span><b>Amalfi</b><em>05</em></span>
+            <span><b>Amalfi</b></span>
           </a>
         </div>
         <div class="hero-rail" aria-label="Progreso de países"><i></i><button id="heroNext" type="button" aria-label="Siguiente país">↓</button></div>
@@ -223,8 +224,25 @@
           término.
         </p>
       </section>
+      <aside class="travel-marquee" aria-label="Motivos para viajar">
+        <p class="sr-only">Arte e historia. Gastronomía local. Mercados y barrios. Costas y rutas naturales.</p>
+        <div class="travel-marquee__track" aria-hidden="true">
+          <div class="travel-marquee__group">
+            <span>Arte e historia</span><i aria-hidden="true"></i>
+            <span>Gastronomía local</span><i aria-hidden="true"></i>
+            <span>Mercados y barrios</span><i aria-hidden="true"></i>
+            <span>Costas y rutas naturales</span><i aria-hidden="true"></i>
+          </div>
+          <div class="travel-marquee__group">
+            <span>Arte e historia</span><i aria-hidden="true"></i>
+            <span>Gastronomía local</span><i aria-hidden="true"></i>
+            <span>Mercados y barrios</span><i aria-hidden="true"></i>
+            <span>Costas y rutas naturales</span><i aria-hidden="true"></i>
+          </div>
+        </div>
+      </aside>
       <section class="explore" aria-labelledby="explore-title">
-        <div class="heading"><div><p class="tag">02 / ELIGE TU RUMBO</p><h2 id="explore-title">MÁS ALLÁ<br />DEL MAPA.</h2></div><p>Encuentra la energía que buscas, desde las ciudades que nunca duermen hasta el silencio de la naturaleza.</p></div>
+        <div class="heading"><div><h2 id="explore-title">MÁS ALLÁ DEL MAPA.</h2></div></div>
         <div class="explore-grid">
           <a class="continent-card" href="#destinos" style="--image:url('assets/kioto.png')"><div><p class="tag">ASIA</p><h3>RITUALES<br />Y FUTURO</h3><p>Japón, islas y paisajes que cambian la mirada.</p></div></a>
           <div class="categories">
@@ -234,29 +252,54 @@
           <a class="continent-card" href="#destinos" style="--image:url('assets/amalfi.png')"><div><p class="tag">EUROPA</p><h3>EL ARTE DE<br />PERDERSE</h3><p>Carreteras panorámicas, pueblos y el Mediterráneo al fondo.</p></div></a>
         </div>
       </section>
-      <section class="experience" id="experiencias">
-        <div
-          class="experience-img"
-          role="img"
-          aria-label="Paisaje de montaña"
-        ></div>
-        <div>
-          <p class="tag">02 / VIAJAR A TU MANERA</p>
-          <h2>No hay una sola forma de <i>irse.</i></h2>
-          <p>
-            Quizá buscas una hamaca frente al mar. O un tren al amanecer. O una
-            mesa llena de sabores que no sabes nombrar todavía.
-          </p>
-          <ol>
-            <li>Descanso sin prisa</li>
-            <li>Aventura al aire libre</li>
-            <li>Ciudades con historia</li>
-          </ol>
-          <a href="contacto.html">Encuentra tu estilo →</a>
+      <section class="world-explorer" id="experiencias" aria-labelledby="world-explorer-title">
+        <div class="world-explorer__intro">
+          <div>
+            <h2 id="world-explorer-title">EXPLORA <i>EL MUNDO</i></h2>
+          </div>
+        </div>
+        <div class="world-explorer__layout">
+          <aside class="world-explorer__panel" aria-label="Búsqueda y destinos">
+            <form class="world-search" id="worldSearchForm" role="search" autocomplete="off">
+              <label for="worldSearch">BUSCAR PAÍS O CIUDAD</label>
+              <div class="world-search__field">
+                <input id="worldSearch" type="search" placeholder="Ej. Japón, Kioto…" aria-controls="worldSearchResults" aria-expanded="false" />
+                <button type="submit" aria-label="Buscar lugar">↗</button>
+              </div>
+            </form>
+            <div class="world-search-results" id="worldSearchResults" role="listbox" aria-label="Resultados de búsqueda" hidden></div>
+            <div class="world-destinations-head">
+              <p class="tag">DESTINOS EN RUMBO</p>
+              <span id="worldDestinationCount">14 lugares</span>
+            </div>
+            <div class="world-country-filters" id="worldCountryFilters" aria-label="Filtrar por país"></div>
+            <div class="world-destination-list" id="worldDestinationList"></div>
+            <p class="world-explorer__credits">Imágenes: NASA GIBS · Blue Marble, NASA Earth Observatory. Centros de país: CountriesNow (CC BY 4.0).</p>
+          </aside>
+          <div class="world-map-frame">
+            <div id="worldMap" class="world-map" role="application" aria-label="Mapa satelital interactivo del mundo"></div>
+            <div class="world-map-toolbar" role="group" aria-label="Controles del mapa">
+              <button type="button" id="worldZoomIn" aria-label="Acercar mapa">+</button>
+              <button type="button" id="worldZoomOut" aria-label="Alejar mapa">−</button>
+              <span aria-hidden="true"></span>
+              <button type="button" id="worldMapReset" aria-label="Volver a la vista mundial">◎</button>
+            </div>
+            <div class="world-map-status" id="worldMapStatus" role="status">Cargando cartografía satelital…</div>
+            <article class="world-map-card" id="worldMapCard" aria-live="polite" hidden>
+              <button class="world-map-card__close" id="worldMapCardClose" type="button" aria-label="Cerrar ficha">×</button>
+              <img id="worldMapCardImage" src="" alt="" />
+              <div class="world-map-card__body">
+                <p id="worldMapCardCountry" class="tag"></p>
+                <h3 id="worldMapCardName"></h3>
+                <p id="worldMapCardDescription"></p>
+                <a id="worldMapCardLink" href="">Ver ficha <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
       <section class="inspiration" aria-labelledby="inspiration-title">
-        <div class="heading"><div><p class="tag">04 / BITÁCORA RUMBO</p><h2 id="inspiration-title">INSPIRACIÓN<br />EN MOVIMIENTO.</h2></div><p>Ideas para que el próximo viaje empiece mucho antes de hacer la maleta.</p></div>
+        <div class="heading"><div><h2 id="inspiration-title">INSPIRACIÓN EN MOVIMIENTO.</h2></div></div>
         <div class="inspiration-grid">
           <a class="inspiration-card" href="destino.html?lugar=dolomitas" style="--image:url('assets/dolomitas.png')"><small>RUTAS ESCÉNICAS</small><h3>LA HORA DORADA EN LOS DOLOMITAS</h3><p>Una guía para recorrer los Alpes italianos sin prisa.</p></a>
           <a class="inspiration-card" href="destino.html?lugar=kioto" style="--image:url('assets/kioto.png')"><small>ESCAPADAS LENTAS</small><h3>48 HORAS DE CALMA EN KIOTO</h3><p>Templos, mercados y barrios para caminar sin mapa.</p></a>
@@ -279,7 +322,7 @@
     </main>
     <footer class="site-footer">
       <div class="footer-brand">
-        <a class="logo" href="#inicio">RUMBO<span>·</span></a>
+        <a class="logo" href="#inicio"><img class="logo-image" src="assets/rumbo-logo.png" alt="Rumbo" /></a>
         <p>
           Viajar es coleccionar momentos, no cosas. Inspiración para salir con
           más calma y descubrir más lejos.
@@ -368,6 +411,9 @@
         </button>
       </div>
     </div>
-    <script src="script.js?v=20261202-10"></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script src="assets/country-centroids.js"></script>
+    <script src="script.js?v=20261203-10"></script>
   </body>
 </html>

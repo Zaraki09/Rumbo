@@ -1,4 +1,10 @@
 ﻿@import url("styles.css?v=20260908-5");
+.logo-image {
+  width: 5.3em;
+}
+.site-header .logo-image {
+  width: calc(5.3em + 5px);
+}
 .back {
   font-size: 13px;
   color: var(--ink);
