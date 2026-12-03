@@ -65,6 +65,7 @@ if (accountMenu && accountToggle) {
 
 const signOut = document.querySelector("#headerSignOut");
 signOut?.addEventListener("click", async () => {
+  if (!supabase) return;
   signOut.disabled = true;
   const { error } = await supabase.auth.signOut();
   if (!error) window.location.assign("index.html");
@@ -97,5 +98,9 @@ window.addEventListener("rumbo:auth-error", (event) => {
   const message = document.querySelector("#authGlobalMessage");
   if (message) { message.textContent = event.detail?.message || "No se pudo sincronizar la cuenta."; message.hidden = false; }
 });
-void supabase.auth.getSession().then(({ data }) => refreshForUser(data.session?.user || null)).catch(() => refreshForUser(null));
+if (supabase) {
+  void supabase.auth.getSession().then(({ data }) => refreshForUser(data.session?.user || null)).catch(() => refreshForUser(null));
+} else {
+  void refreshForUser(null);
+}
 

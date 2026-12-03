@@ -7,6 +7,11 @@ const showMessage = (message, kind = "success") => {
   messageBox.dataset.kind = kind;
   messageBox.hidden = false;
 };
+const requireSupabase = () => {
+  if (supabase) return true;
+  showMessage("La autenticaciÃ³n aÃºn no estÃ¡ configurada para esta publicaciÃ³n. Comprueba las variables de Supabase en GitHub Actions.", "error");
+  return false;
+};
 const friendlyError = (error) => {
   const known = {
     "Invalid login credentials": "El correo o la contraseña no son correctos.",
@@ -29,6 +34,7 @@ const setBusy = (form, busy) => {
 const registerForm = document.querySelector("#registerForm");
 registerForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (!requireSupabase()) return;
   const form = event.currentTarget;
   const data = new FormData(form);
   const nombre = String(data.get("nombre") || "").trim();
@@ -54,6 +60,7 @@ registerForm?.addEventListener("submit", async (event) => {
 const loginForm = document.querySelector("#loginForm");
 loginForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (!requireSupabase()) return;
   const form = event.currentTarget;
   const data = new FormData(form);
   setBusy(form, true);
@@ -69,6 +76,7 @@ loginForm?.addEventListener("submit", async (event) => {
 const recoveryForm = document.querySelector("#recoveryForm");
 recoveryForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (!requireSupabase()) return;
   const form = event.currentTarget;
   const email = String(new FormData(form).get("email") || "").trim();
   setBusy(form, true);
@@ -83,6 +91,7 @@ recoveryForm?.addEventListener("submit", async (event) => {
 const newPasswordForm = document.querySelector("#newPasswordForm");
 newPasswordForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (!requireSupabase()) return;
   const form = event.currentTarget;
   const data = new FormData(form);
   const password = String(data.get("password") || "");

@@ -4,12 +4,17 @@ import { syncGuestFavorites } from "./favoriteService.js";
 export { supabase };
 
 export async function getCurrentSession() {
+  if (!supabase) return null;
   const { data, error } = await supabase.auth.getSession();
   if (error) throw error;
   return data.session;
 }
 
 export function listenToAuth(callback) {
+  if (!supabase) {
+    callback("INITIAL_SESSION", null);
+    return { data: { subscription: { unsubscribe() {} } } };
+  }
   return supabase.auth.onAuthStateChange((event, session) => {
     if (event === "SIGNED_IN" && session?.user?.id) {
       // Supabase auth callbacks run synchronously; defer database work to avoid locking auth.

@@ -22,7 +22,7 @@ function announce(ids) {
 }
 
 export async function loadFavorites(userId = null) {
-  if (!userId) {
+  if (!userId || !supabase) {
     const ids = readGuestFavorites();
     announce(ids);
     return ids;
@@ -36,7 +36,9 @@ export async function loadFavorites(userId = null) {
 
 export async function toggleFavorite(destinationId) {
   if (!validIds.has(destinationId)) throw new Error("Este destino no está en el catálogo de RUMBO.");
-  const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+  const { data: sessionData, error: sessionError } = supabase
+    ? await supabase.auth.getSession()
+    : { data: { session: null }, error: null };
   if (sessionError) throw sessionError;
   const userId = sessionData.session?.user?.id;
   const current = await loadFavorites(userId);
