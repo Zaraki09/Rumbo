@@ -8,15 +8,23 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;700&family=Kaushan+Script&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="destination.css?v=20261203-12" />
+    <link rel="stylesheet" href="destination.css?v=20261203-13" />
+    <link rel="stylesheet" href="shared-header.css?v=20261203-1" />
   </head>
   <body>
     <header class="site-header">
-      <a class="logo" href="index.html"><img class="logo-image" src="assets/rumbo-logo.png" alt="Rumbo" /></a
-      ><a class="back" href="index.html#destinos">← Volver a destinos</a>
+      <a class="logo" href="index.html#inicio" aria-label="Rumbo, inicio"><img class="logo-image" src="assets/rumbo-logo.png" alt="Rumbo" /></a>
+      <button id="menuBtn" class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
+      <nav id="menu" aria-label="Navegación principal">
+        <div class="destinations-nav"><a href="index.html#destinos">Destinos</a><div id="destinationsDropdown" class="destinations-dropdown" role="menu" aria-label="Todos los destinos"></div></div>
+        <a href="index.html#experiencias">Explorador</a>
+        <a href="conocenos.html">Conócenos</a>
+        <div class="favorites-nav"><a href="favoritos.html">Favoritos <span id="favoritesCount" class="count" aria-label="0 favoritos">0</span></a><div id="favoritesDropdown" class="favorites-dropdown" role="menu" aria-label="Destinos favoritos"></div></div>
+        <a href="contacto.html" class="header-contact">Contacto</a>
+      </nav>
     </header>
     <main>
       <section class="guide-hero" id="hero">
@@ -78,5 +86,6 @@
       </div>
     </footer>
     <script src="destination.js"></script>
+    <script src="navigation.js?v=20261203-1"></script>
   </body>
 </html>

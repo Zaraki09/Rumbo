@@ -1,0 +1,85 @@
+.site-header {
+  position: absolute;
+  z-index: 30;
+  top: 24px;
+  left: 5vw;
+  right: 5vw;
+  height: auto;
+  padding: 0;
+  border: 0;
+  pointer-events: none;
+}
+.site-header .logo-image {
+  width: calc(5.3em + 5px);
+}
+.site-header nav {
+  pointer-events: auto;
+  display: flex;
+  gap: 28px;
+  padding: 9px 10px 9px 27px;
+  border: 1px solid #dcefff2b;
+  border-radius: 14px;
+  background: rgba(6, 18, 31, 0.56);
+  backdrop-filter: blur(16px);
+}
+.site-header nav a {
+  color: #fff;
+}
+.site-header nav a.header-contact {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  font-weight: 400;
+}
+.site-header .logo,
+.site-header .menu-btn {
+  pointer-events: auto;
+}
+.site-header nav a.header-contact:hover {
+  color: #45d9ff;
+}
+.site-header .count {
+  display: inline-grid;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  place-items: center;
+  border-radius: 10px;
+  background: #45d9ff;
+  color: #06101c;
+  font-size: 10px;
+}
+@media (max-width: 900px) and (min-width: 651px) {
+  .site-header nav {
+    gap: 14px;
+    padding-left: 18px;
+  }
+  .site-header nav a {
+    font-size: 12px;
+  }
+}
+@media (max-width: 650px) {
+  .site-header {
+    top: 14px;
+    left: 16px;
+    right: 16px;
+  }
+  .site-header nav {
+    display: none;
+    position: absolute;
+    top: 49px;
+    right: 0;
+    width: 230px;
+    padding: 15px;
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .site-header nav.open {
+    display: flex;
+  }
+  .menu-btn {
+    display: block;
+    color: #fff;
+  }
+}

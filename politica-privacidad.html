@@ -14,7 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=20261203-12" />
+    <link rel="stylesheet" href="styles.css?v=20261203-28" />
     <style>
       .legal {
         max-width: 850px;
@@ -43,21 +43,14 @@
   </head>
   <body>
     <header class="site-header">
-      <a class="logo" href="index.html"><img class="logo-image" src="assets/rumbo-logo.png" alt="Rumbo" /></a
-      ><button
-        id="menuBtn"
-        class="menu-btn"
-        aria-label="Abrir menú"
-        aria-expanded="false"
-        aria-controls="menu"
-      >
-        ☰
-      </button>
-      <nav id="menu">
-        <a href="index.html#destinos">Destinos</a
-        ><a href="index.html#experiencias">Experiencias</a
-        ><a href="index.html#favoritos">Favoritos</a
-        ><a class="navbtn" href="contacto.html">Planifica tu viaje ↗</a>
+      <a class="logo" href="index.html#inicio" aria-label="Rumbo, inicio"><img class="logo-image" src="assets/rumbo-logo.png" alt="Rumbo" /></a>
+      <button id="menuBtn" class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
+      <nav id="menu" aria-label="Navegación principal">
+        <div class="destinations-nav"><a href="index.html#destinos">Destinos</a><div id="destinationsDropdown" class="destinations-dropdown" role="menu" aria-label="Todos los destinos"></div></div>
+        <a href="index.html#experiencias">Explorador</a>
+        <a href="conocenos.html">Conócenos</a>
+        <div class="favorites-nav"><a href="favoritos.html">Favoritos <span id="favoritesCount" class="count" aria-label="0 favoritos">0</span></a><div id="favoritesDropdown" class="favorites-dropdown" role="menu" aria-label="Destinos favoritos"></div></div>
+        <a href="contacto.html" class="header-contact">Contacto</a>
       </nav>
     </header>
     <main class="legal">
@@ -141,13 +134,8 @@
       </div>
     </footer>
     <script>
-      const b = document.querySelector("#menuBtn"),
-        n = document.querySelector("#menu");
-      b.onclick = () => {
-        let o = n.classList.toggle("open");
-        b.setAttribute("aria-expanded", o);
-      };
       document.querySelector("#year").textContent = new Date().getFullYear();
     </script>
+    <script src="navigation.js?v=20261203-1"></script>
   </body>
 </html>

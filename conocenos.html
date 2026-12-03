@@ -8,17 +8,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261203-27" />
+    <link rel="stylesheet" href="styles.css?v=20261203-28" />
   </head>
   <body>
     <header class="site-header">
       <a class="logo" href="index.html#inicio" aria-label="RUMBO, inicio"><img class="logo-image" src="assets/rumbo-logo.png" alt="RUMBO" /></a>
       <button id="menuBtn" class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
       <nav id="menu" aria-label="Navegación principal">
-        <a href="index.html#destinos">Destinos</a>
+        <div class="destinations-nav"><a href="index.html#destinos">Destinos</a><div id="destinationsDropdown" class="destinations-dropdown" role="menu" aria-label="Todos los destinos"></div></div>
         <a href="index.html#experiencias">Explorador</a>
-        <a href="favoritos.html">Favoritos</a>
         <a href="conocenos.html" aria-current="page">Conócenos</a>
+        <div class="favorites-nav"><a href="favoritos.html">Favoritos <span id="favoritesCount" class="count" aria-label="0 favoritos">0</span></a><div id="favoritesDropdown" class="favorites-dropdown" role="menu" aria-label="Destinos favoritos"></div></div>
         <a href="contacto.html" class="header-contact">Contacto</a>
       </nav>
     </header>
@@ -98,5 +98,6 @@
         menuButton.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
       });
     </script>
+    <script src="navigation.js?v=20261203-1"></script>
   </body>
 </html>

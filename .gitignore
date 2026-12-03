@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.vite/
+
+# Local environment files. Keep the example template versioned.
+.env
+.env.*
+!.env.example

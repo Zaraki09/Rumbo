@@ -42,11 +42,5 @@
     setFavorites(getFavorites().filter((item) => item !== id));
     render();
   });
-  const menuBtn = document.querySelector("#menuBtn");
-  const menu = document.querySelector("#menu");
-  menuBtn.addEventListener("click", () => {
-    const open = menu.classList.toggle("open");
-    menuBtn.setAttribute("aria-expanded", open);
-  });
   render();
 })();
